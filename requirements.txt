@@ -1,0 +1,4 @@
+rdflib==7.1.4
+owlready2==0.48
+lxml==5.4.0
+pyparsing==3.2.3

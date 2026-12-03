@@ -1,0 +1,2 @@
+PREFIX s: <http://sonora.local/conciertos#>
+SELECT ?concierto WHERE { ?concierto a s:Concierto . MINUS { ?compra s:correspondeA ?concierto . } }

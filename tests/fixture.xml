@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eventos>
+  <conciertos>
+    <concierto id="11111111-1111-4111-8111-111111111111"><nombre>Prueba viva</nombre><artista>Grupo uno</artista><lugar>GNP</lugar><fecha>2026-12-11</fecha><hora>22:00:00</hora><descripcion>Datos controlados</descripcion><imagen>/images/morat.jpeg</imagen><boletos><boleto><tipo>General</tipo><precio>500</precio><disponibles>2</disponibles></boleto><boleto><tipo>VIP</tipo><precio>1500</precio><disponibles>1</disponibles></boleto></boletos></concierto>
+    <concierto id="22222222-2222-4222-8222-222222222222"><nombre>Prueba agotada</nombre><artista> grupo UNO </artista><lugar>GNP</lugar><fecha>2026-12-12</fecha><hora>20:00:00</hora><boletos><boleto><tipo>General</tipo><precio>1500</precio><disponibles>0</disponibles></boleto></boletos></concierto>
+  </conciertos>
+  <compras><compra id="33333333-3333-4333-8333-333333333333"><conciertoId>11111111-1111-4111-8111-111111111111</conciertoId><nombreComprador>Persona privada</nombreComprador><correo>privada@example.test</correo><telefono>5555555555</telefono><tipoBoleto>VIP</tipoBoleto><cantidad>1</cantidad><fechaCompra>2026-10-12T04:09:53.524Z</fechaCompra></compra></compras>
+</eventos>

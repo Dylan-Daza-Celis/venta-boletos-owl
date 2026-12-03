@@ -1,0 +1,2 @@
+PREFIX s: <http://sonora.local/conciertos#>
+CONSTRUCT { ?artista s:participaEn ?concierto . } WHERE { ?artista s:participaEn ?concierto . }

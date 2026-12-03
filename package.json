@@ -1,0 +1,23 @@
+{
+  "name": "sonora-semantic",
+  "version": "2.0.0",
+  "private": true,
+  "description": "SONORA: conciertos y compras en XML, ontología OWL 2 DL, HermiT y consultas SPARQL.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "setup": "node scripts/setup.js",
+    "semantic:build": "node scripts/semantic.js build",
+    "semantic:reason": "node scripts/semantic.js reason",
+    "semantic:check": "node scripts/semantic.js check",
+    "test": "node scripts/test.js"
+  },
+  "overrides": { "qs": "6.16.1" },
+  "devDependencies": { "playwright-core": "1.56.1" },
+  "dependencies": {
+    "express": "4.22.1",
+    "fast-xml-parser": "5.12.1",
+    "cytoscape": "3.30.4"
+  }
+}

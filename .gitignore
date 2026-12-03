@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+.runtime/
+__pycache__/
+*.pyc
+*.log
+data/backups/
+data/.identity-key
+data/*.lock
+semantic/generated/*
+!semantic/generated/.gitkeep
+semantic/conciertos.rdf
+*.tmp
+.test-*/

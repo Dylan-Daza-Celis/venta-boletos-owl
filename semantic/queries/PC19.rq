@@ -1,0 +1,4 @@
+PREFIX s: <http://sonora.local/conciertos#>
+SELECT ?concierto (COUNT(DISTINCT ?boleto) AS ?ofertas) (MIN(?precio) AS ?minimo) (MAX(?precio) AS ?maximo)
+WHERE { ?concierto s:ofrece ?boleto . ?boleto s:precio ?precio . }
+GROUP BY ?concierto HAVING(COUNT(?boleto) >= 1) ORDER BY ?minimo LIMIT 50

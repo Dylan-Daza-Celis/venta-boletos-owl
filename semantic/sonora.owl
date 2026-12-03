@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:s="http://sonora.local/conciertos#"
+   xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+>
+  <rdf:Description rdf:nodeID="N5e739b7c9cbe419c837ad27049ff6100">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#tieneTipo"/>
+    <owl:hasValue rdf:resource="http://sonora.local/conciertos#VIP"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#fechaHoraEvento">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="es">fechaHoraEvento</rdfs:label>
+    <rdfs:comment xml:lang="es">Valor único de fechaHoraEvento; rango dateTime.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N77065d23eb7241dbb82aa510ffa146fc">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#ofrece"/>
+    <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N618e282ccb3c43f290555be21ce4f920">
+    <rdf:first rdf:nodeID="Nec77cff2648b4f3194c0062dad3864bf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#correspondeA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Compra"/>
+    <rdfs:range rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdfs:label xml:lang="es">correspondeA</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona Compra con Concierto.</rdfs:comment>
+    <owl:inverseOf rdf:resource="http://sonora.local/conciertos#tieneCompra"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#ConciertoConDisponibilidad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">ConciertoConDisponibilidad</rdfs:label>
+    <rdfs:comment xml:lang="es">Concierto con al menos una oferta disponible.</rdfs:comment>
+    <owl:equivalentClass rdf:nodeID="N272e7a2f47024bd7b1c17abe79fedaa1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#estaIncluidoEn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Boleto"/>
+    <rdfs:range rdf:resource="http://sonora.local/conciertos#Compra"/>
+    <rdfs:label xml:lang="es">estaIncluidoEn</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona Boleto con Compra.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#descripcion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="es">descripcion</rdfs:label>
+    <rdfs:comment xml:lang="es">Valor único de descripcion; rango string.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Neff4a30926234aa8a7b2a4d943bd7a52">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#disponibles"/>
+    <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:hasValue>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N95dfe769029a4cfc9923d99bc08f47b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#ofrece"/>
+    <owl:someValuesFrom rdf:nodeID="N6a24e7ed1ac443fda12f28b4e64063ce"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#realizaCompra">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Comprador"/>
+    <rdfs:range rdf:resource="http://sonora.local/conciertos#Compra"/>
+    <rdfs:label xml:lang="es">realizaCompra</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona Comprador con Compra.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#Compra">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Compra</rdfs:label>
+    <rdfs:comment xml:lang="es">Registro de adquisición de una oferta.</rdfs:comment>
+    <rdfs:subClassOf rdf:nodeID="N30568df797ac41aa86d64328977bf681"/>
+    <rdfs:subClassOf rdf:nodeID="Naf172328bc5042e6a8c013075adc060d"/>
+    <rdfs:subClassOf rdf:nodeID="N1c77dc4088d148e6baa4804fb3993969"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1283773b110246bab9f73a7ffb090c7f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#disponibles"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N47f8d838b0f946b3ab909f5df317f110">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Persona"/>
+    <rdf:rest rdf:nodeID="N62951972f4be46ada1d365b226de28eb"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#BoletoGeneral">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">BoletoGeneral</rdfs:label>
+    <rdfs:comment xml:lang="es">Oferta cuyo tipo es General.</rdfs:comment>
+    <owl:equivalentClass rdf:nodeID="N20642a1a0bf9407099b29b074b1dc7c1"/>
+    <owl:disjointWith rdf:resource="http://sonora.local/conciertos#BoletoVIP"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N56a32006ba974eccb96a6f59415d56d4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#participaEn"/>
+    <owl:someValuesFrom rdf:resource="http://sonora.local/conciertos#Concierto"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#BoletoDisponible">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">BoletoDisponible</rdfs:label>
+    <rdfs:comment xml:lang="es">Oferta con al menos una existencia restante.</rdfs:comment>
+    <owl:equivalentClass rdf:nodeID="Nc60715eb6a8b4d858db9a25602d9ee89"/>
+    <owl:disjointWith rdf:resource="http://sonora.local/conciertos#BoletoAgotado"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2d2e34498bb0485b8170e1db7410d53b">
+    <rdf:first rdf:nodeID="Nb37b3ee5221c47d39277ac470895ed6f"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#CompraVIP">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">CompraVIP</rdfs:label>
+    <rdfs:comment xml:lang="es">Compra que incluye una oferta VIP.</rdfs:comment>
+    <owl:equivalentClass rdf:nodeID="Nd3446e70ad854ccd8739af6baf618e65"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ned30504f82124539932aa07f19df8d50">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Artista"/>
+    <rdf:rest rdf:nodeID="N5099f5f2786347449a6fbd20fa20393f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#ArtistaConConciertos">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">ArtistaConConciertos</rdfs:label>
+    <rdfs:comment xml:lang="es">Artista que participa en algún concierto.</rdfs:comment>
+    <owl:equivalentClass rdf:nodeID="N6f10a8fb845245479867ef68c4dcace3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#tieneArtista">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdfs:range rdf:resource="http://sonora.local/conciertos#Artista"/>
+    <rdfs:label xml:lang="es">tieneArtista</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona Concierto con Artista.</rdfs:comment>
+    <owl:inverseOf rdf:resource="http://sonora.local/conciertos#participaEn"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#TipoBoleto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">TipoBoleto</rdfs:label>
+    <rdfs:comment xml:lang="es">Categoría de una oferta de boleto.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#realizadaPor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Compra"/>
+    <rdfs:range rdf:resource="http://sonora.local/conciertos#Comprador"/>
+    <rdfs:label xml:lang="es">realizadaPor</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona Compra con Comprador.</rdfs:comment>
+    <owl:inverseOf rdf:resource="http://sonora.local/conciertos#realizaCompra"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N49d9c475bae347c6b888a6c0ebb16831">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#TipoBoleto"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#Boleto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Boleto</rdfs:label>
+    <rdfs:comment xml:lang="es">Oferta por concierto y tipo; no representa cada entrada física.</rdfs:comment>
+    <rdfs:subClassOf rdf:nodeID="Na84b2bde8acc4634a51295cf140228c9"/>
+    <rdfs:subClassOf rdf:nodeID="Ncc089f91b7094fa39fb2730d25977c4d"/>
+    <rdfs:subClassOf rdf:nodeID="N6883b71e594044d2bdb1969a72ca8084"/>
+    <rdfs:subClassOf rdf:nodeID="N1283773b110246bab9f73a7ffb090c7f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N77a4cc4a58ac4eeabf74ae27aeee4c5f">
+    <rdf:first rdf:nodeID="N3ae7645334b04058a89d65db404c3e0d"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#nombre">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:nodeID="N0ac402e343a44c738411f2aac0b0eed2"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="es">nombre</rdfs:label>
+    <rdfs:comment xml:lang="es">Valor único de nombre; rango string.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#fechaCompra">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Compra"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="es">fechaCompra</rdfs:label>
+    <rdfs:comment xml:lang="es">Valor único de fechaCompra; rango dateTime.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#perteneceAConcierto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Boleto"/>
+    <rdfs:range rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdfs:label xml:lang="es">perteneceAConcierto</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona Boleto con Concierto.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#Persona">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Persona</rdfs:label>
+    <rdfs:comment xml:lang="es">Persona del dominio.</rdfs:comment>
+    <owl:disjointWith rdf:resource="http://sonora.local/conciertos#Boleto"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6883b71e594044d2bdb1969a72ca8084">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#precio"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc27b029be7cd4df29b2e69da1403a126">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N7eb0d358f51c4036b87a7991cc53fb36"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#id">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:nodeID="Na6373382f61f4ac1accd66e9cc9ca41a"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="es">id</rdfs:label>
+    <rdfs:comment xml:lang="es">Valor único de id; rango string.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N83f487643ca84e908b6bb4859506c23a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#disponibles"/>
+    <owl:someValuesFrom rdf:nodeID="Nf129672903cf419ea382c05714254a0f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#CompradorVIP">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">CompradorVIP</rdfs:label>
+    <rdfs:comment xml:lang="es">Comprador que realiza al menos una compra VIP.</rdfs:comment>
+    <owl:equivalentClass rdf:nodeID="Nc27b029be7cd4df29b2e69da1403a126"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#VIP">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://sonora.local/conciertos#TipoBoleto"/>
+    <s:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">VIP</s:nombre>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb3f7a8326ed74763bbcbb38abf72f031">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N6db84db783bc45b9a213249e51b2c334"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#seRealizaEn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdfs:range rdf:resource="http://sonora.local/conciertos#Recinto"/>
+    <rdfs:label xml:lang="es">seRealizaEn</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona Concierto con Recinto.</rdfs:comment>
+    <owl:inverseOf rdf:resource="http://sonora.local/conciertos#alberga"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbf9d252e1b87496b85bd6466a0184fdc">
+    <rdf:first rdf:nodeID="N95dfe769029a4cfc9923d99bc08f47b1"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nae7521ed75b445a2aa8fddad031c3725">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#realizaCompra"/>
+    <owl:someValuesFrom rdf:resource="http://sonora.local/conciertos#CompraVIP"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#incluye">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Compra"/>
+    <rdfs:range rdf:resource="http://sonora.local/conciertos#Boleto"/>
+    <rdfs:label xml:lang="es">incluye</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona Compra con Boleto.</rdfs:comment>
+    <owl:inverseOf rdf:resource="http://sonora.local/conciertos#estaIncluidoEn"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#alberga">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Recinto"/>
+    <rdfs:range rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdfs:label xml:lang="es">alberga</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona Recinto con Concierto.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N118de040b1494896a2e0b38439f30938">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Evento"/>
+    <rdf:rest rdf:nodeID="N9c0085c938b94b3dadc3848795bd9a6e"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na6373382f61f4ac1accd66e9cc9ca41a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="N4c885710a817488a99f025c1c063b918"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#BoletoEconomico">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">BoletoEconomico</rdfs:label>
+    <rdfs:comment xml:lang="es">Oferta con precio de hasta 1000 MXN, criterio académico.</rdfs:comment>
+    <owl:equivalentClass rdf:nodeID="Nf2050efdff1040cf96e1cc1bb29c30ff"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N30568df797ac41aa86d64328977bf681">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#correspondeA"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#cantidad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Compra"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+    <rdfs:label xml:lang="es">cantidad</rdfs:label>
+    <rdfs:comment xml:lang="es">Valor único de cantidad; rango positiveInteger.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N272e7a2f47024bd7b1c17abe79fedaa1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nad67fba1257f4e55817dec42b0dbd2e9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#precio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Boleto"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="es">precio</rdfs:label>
+    <rdfs:comment xml:lang="es">Valor único de precio; rango decimal.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#BoletoAgotado">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">BoletoAgotado</rdfs:label>
+    <rdfs:comment xml:lang="es">Oferta con cero existencias restantes.</rdfs:comment>
+    <owl:equivalentClass rdf:nodeID="Ne1eca7b73c0946d28100a84d396c5f1c"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncc089f91b7094fa39fb2730d25977c4d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#tieneTipo"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#Comprador">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Comprador</rdfs:label>
+    <rdfs:comment xml:lang="es">Persona seudonimizada que realiza compras.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://sonora.local/conciertos#Persona"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#ConciertoConVIP">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">ConciertoConVIP</rdfs:label>
+    <rdfs:comment xml:lang="es">Concierto que ofrece al menos un boleto VIP.</rdfs:comment>
+    <owl:equivalentClass rdf:nodeID="N98d649319ea54d3ebe39678692313b4f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9c0085c938b94b3dadc3848795bd9a6e">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Artista"/>
+    <rdf:rest rdf:nodeID="N9a551a0aadc1441aae93c8dd235334b3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#participaEn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Artista"/>
+    <rdfs:range rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdfs:label xml:lang="es">participaEn</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona Artista con Concierto.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#BoletoVIP">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">BoletoVIP</rdfs:label>
+    <rdfs:comment xml:lang="es">Oferta cuyo tipo es VIP.</rdfs:comment>
+    <owl:equivalentClass rdf:nodeID="N4441ec9996354eccb288f1ca61c1e6d3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc90991ffc65a47b3a9a2609e15d04c8e">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Boleto"/>
+    <rdf:rest rdf:nodeID="Nb851e94398ff4210a6ad0ff67dc505d8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:versionIRI rdf:resource="http://sonora.local/conciertos/2.0.0"/>
+    <owl:versionInfo>2.0.0</owl:versionInfo>
+    <rdfs:label xml:lang="es">SONORA: conciertos y compras</rdfs:label>
+    <rdfs:comment xml:lang="es">Modelo OWL 2 DL. XML es la fuente operativa. Sin datos de contacto.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4441ec9996354eccb288f1ca61c1e6d3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nc90991ffc65a47b3a9a2609e15d04c8e"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6f10a8fb845245479867ef68c4dcace3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Ned30504f82124539932aa07f19df8d50"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne038bb8a37e8449f94ae321854a3fd62">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:withRestrictions rdf:nodeID="Nfca9b18c1f5242b4b561958514713b40"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#tieneTipo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Boleto"/>
+    <rdfs:range rdf:resource="http://sonora.local/conciertos#TipoBoleto"/>
+    <rdfs:label xml:lang="es">tieneTipo</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona Boleto con TipoBoleto.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N93fda6c2924f4b96ab68db759665114d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#ofrece"/>
+    <owl:allValuesFrom rdf:resource="http://sonora.local/conciertos#Boleto"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#Artista">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Artista</rdfs:label>
+    <rdfs:comment xml:lang="es">Artista o agrupación identificada por su nombre normalizado.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#Concierto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Concierto</rdfs:label>
+    <rdfs:comment xml:lang="es">Evento musical con una o más ofertas de boleto.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://sonora.local/conciertos#Evento"/>
+    <rdfs:subClassOf rdf:nodeID="N77065d23eb7241dbb82aa510ffa146fc"/>
+    <rdfs:subClassOf rdf:nodeID="N93fda6c2924f4b96ab68db759665114d"/>
+    <owl:disjointWith rdf:resource="http://sonora.local/conciertos#Compra"/>
+    <owl:disjointWith rdf:resource="http://sonora.local/conciertos#Boleto"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc60715eb6a8b4d858db9a25602d9ee89">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nf294c83d0bef4c7d9a6becb50b4f0ce8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfca9b18c1f5242b4b561958514713b40">
+    <rdf:first rdf:nodeID="Nd243d20f538b4424a19263ff99e033f3"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9a551a0aadc1441aae93c8dd235334b3">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Recinto"/>
+    <rdf:rest rdf:nodeID="N47f8d838b0f946b3ab909f5df317f110"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na84b2bde8acc4634a51295cf140228c9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#perteneceAConcierto"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#General">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://sonora.local/conciertos#TipoBoleto"/>
+    <s:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">General</s:nombre>
+    <owl:differentFrom rdf:resource="http://sonora.local/conciertos#VIP"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0ac402e343a44c738411f2aac0b0eed2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="N118de040b1494896a2e0b38439f30938"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#ofrece">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdfs:range rdf:resource="http://sonora.local/conciertos#Boleto"/>
+    <rdfs:label xml:lang="es">ofrece</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona Concierto con Boleto.</rdfs:comment>
+    <owl:inverseOf rdf:resource="http://sonora.local/conciertos#perteneceAConcierto"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N570b8894f954467ab3c95d39c7d16f15">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Boleto"/>
+    <rdf:rest rdf:nodeID="N49d9c475bae347c6b888a6c0ebb16831"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N98d649319ea54d3ebe39678692313b4f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Na81a35aa0b78417c8aaf8f194094ad88"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4fd46a8a56dc4c26acff43764159c11c">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#BoletoDisponible"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf294c83d0bef4c7d9a6becb50b4f0ce8">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Boleto"/>
+    <rdf:rest rdf:nodeID="Neb8cee8ee02b43a3ad17e4580ca8e5ed"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd3446e70ad854ccd8739af6baf618e65">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nef53116bb6bc4b1da3bdc6fe05f14cce"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#imagen">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    <rdfs:label xml:lang="es">imagen</rdfs:label>
+    <rdfs:comment xml:lang="es">Valor único de imagen; rango anyURI.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N62951972f4be46ada1d365b226de28eb">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#TipoBoleto"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N20642a1a0bf9407099b29b074b1dc7c1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N0a94eb50df7b4631b97de0bfdd362c81"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#disponibles">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Boleto"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+    <rdfs:label xml:lang="es">disponibles</rdfs:label>
+    <rdfs:comment xml:lang="es">Valor único de disponibles; rango nonNegativeInteger.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb9e57575173645eb9907c755f0bbb549">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Boleto"/>
+    <rdf:rest rdf:nodeID="N87deb6c3fcdd40f987dd4243a92ae254"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5099f5f2786347449a6fbd20fa20393f">
+    <rdf:first rdf:nodeID="N56a32006ba974eccb96a6f59415d56d4"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N96115cbba9fb4c97902875fef2e184af">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#ofrece"/>
+    <owl:someValuesFrom rdf:resource="http://sonora.local/conciertos#BoletoVIP"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb37b3ee5221c47d39277ac470895ed6f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#tieneTipo"/>
+    <owl:hasValue rdf:resource="http://sonora.local/conciertos#General"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0338538fa352427ea83d9d01c80c80f4">
+    <rdf:first rdf:nodeID="Neff4a30926234aa8a7b2a4d943bd7a52"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#Evento">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Evento</rdfs:label>
+    <rdfs:comment xml:lang="es">Suceso organizado.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N35a4cbc1d19144aa88662f3c4ed2a6ff">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Recinto"/>
+    <rdf:rest rdf:nodeID="N3eef991c508a4050bf218b37ee877e02"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7eb0d358f51c4036b87a7991cc53fb36">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Comprador"/>
+    <rdf:rest rdf:nodeID="N3e62bb084fab4d279cd7c35fef8c5c5b"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Naf172328bc5042e6a8c013075adc060d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#realizadaPor"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd22fa0e26a6f40c09cd2651d46683eff">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Artista"/>
+    <rdf:rest rdf:nodeID="N35a4cbc1d19144aa88662f3c4ed2a6ff"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#Recinto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Recinto</rdfs:label>
+    <rdfs:comment xml:lang="es">Lugar de un concierto.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#tieneCompra">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdfs:range rdf:resource="http://sonora.local/conciertos#Compra"/>
+    <rdfs:label xml:lang="es">tieneCompra</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona Concierto con Compra.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3e62bb084fab4d279cd7c35fef8c5c5b">
+    <rdf:first rdf:nodeID="Nae7521ed75b445a2aa8fddad031c3725"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Neb8cee8ee02b43a3ad17e4580ca8e5ed">
+    <rdf:first rdf:nodeID="N83f487643ca84e908b6bb4859506c23a"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf2050efdff1040cf96e1cc1bb29c30ff">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nb9e57575173645eb9907c755f0bbb549"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1c77dc4088d148e6baa4804fb3993969">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#incluye"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6a24e7ed1ac443fda12f28b4e64063ce">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N9ce4824b782342e797f935e5fe4c8104"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N17317ba2f92e41f0be18bbc20dc8976b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#incluye"/>
+    <owl:someValuesFrom rdf:resource="http://sonora.local/conciertos#BoletoVIP"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4c885710a817488a99f025c1c063b918">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Evento"/>
+    <rdf:rest rdf:nodeID="Nd22fa0e26a6f40c09cd2651d46683eff"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://sonora.local/conciertos#ConciertoAccesible">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">ConciertoAccesible</rdfs:label>
+    <rdfs:comment xml:lang="es">Accesible exclusivamente por precio y disponibilidad; no accesibilidad física.</rdfs:comment>
+    <owl:equivalentClass rdf:nodeID="Nb3f7a8326ed74763bbcbb38abf72f031"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3c0c2a1cbab64f46affa7f12761ea1f5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#precio"/>
+    <owl:someValuesFrom rdf:nodeID="Ne038bb8a37e8449f94ae321854a3fd62"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf129672903cf419ea382c05714254a0f">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:withRestrictions rdf:nodeID="N618e282ccb3c43f290555be21ce4f920"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1b01d49f86d444a8bd3e297d3b49886c">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Compra"/>
+    <rdf:rest rdf:nodeID="N570b8894f954467ab3c95d39c7d16f15"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd243d20f538b4424a19263ff99e033f3">
+    <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1000</xsd:maxInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3ae7645334b04058a89d65db404c3e0d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://sonora.local/conciertos#ofrece"/>
+    <owl:someValuesFrom rdf:resource="http://sonora.local/conciertos#BoletoDisponible"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb851e94398ff4210a6ad0ff67dc505d8">
+    <rdf:first rdf:nodeID="N5e739b7c9cbe419c837ad27049ff6100"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne1eca7b73c0946d28100a84d396c5f1c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N4bdf3d742ceb4f149db81758b3230070"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3eef991c508a4050bf218b37ee877e02">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Persona"/>
+    <rdf:rest rdf:nodeID="N1b01d49f86d444a8bd3e297d3b49886c"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4bdf3d742ceb4f149db81758b3230070">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Boleto"/>
+    <rdf:rest rdf:nodeID="N0338538fa352427ea83d9d01c80c80f4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nec77cff2648b4f3194c0062dad3864bf">
+    <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</xsd:minInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nef53116bb6bc4b1da3bdc6fe05f14cce">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Compra"/>
+    <rdf:rest rdf:nodeID="N4eaa1aabb4914ba5b8a6839087d253a2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9ce4824b782342e797f935e5fe4c8104">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#BoletoEconomico"/>
+    <rdf:rest rdf:nodeID="N4fd46a8a56dc4c26acff43764159c11c"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na81a35aa0b78417c8aaf8f194094ad88">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdf:rest rdf:nodeID="N66075bc1d9da42bbb0270b0fd8af027e"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0a94eb50df7b4631b97de0bfdd362c81">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Boleto"/>
+    <rdf:rest rdf:nodeID="N2d2e34498bb0485b8170e1db7410d53b"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N87deb6c3fcdd40f987dd4243a92ae254">
+    <rdf:first rdf:nodeID="N3c0c2a1cbab64f46affa7f12761ea1f5"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N66075bc1d9da42bbb0270b0fd8af027e">
+    <rdf:first rdf:nodeID="N96115cbba9fb4c97902875fef2e184af"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4eaa1aabb4914ba5b8a6839087d253a2">
+    <rdf:first rdf:nodeID="N17317ba2f92e41f0be18bbc20dc8976b"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6db84db783bc45b9a213249e51b2c334">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdf:rest rdf:nodeID="Nbf9d252e1b87496b85bd6466a0184fdc"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nad67fba1257f4e55817dec42b0dbd2e9">
+    <rdf:first rdf:resource="http://sonora.local/conciertos#Concierto"/>
+    <rdf:rest rdf:nodeID="N77a4cc4a58ac4eeabf74ae27aeee4c5f"/>
+  </rdf:Description>
+</rdf:RDF>

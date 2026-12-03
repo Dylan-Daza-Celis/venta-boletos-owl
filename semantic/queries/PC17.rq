@@ -1,0 +1,2 @@
+PREFIX s: <http://sonora.local/conciertos#>
+SELECT DISTINCT ?compra WHERE { ?compra a s:CompraVIP . }

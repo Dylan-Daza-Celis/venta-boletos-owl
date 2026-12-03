@@ -1,0 +1,2 @@
+PREFIX s: <http://sonora.local/conciertos#>
+SELECT ?concierto ?nombre WHERE { ?concierto s:nombre ?nombre ; s:seRealizaEn ?recinto . ?recinto s:nombre ?lugar . FILTER(LCASE(?lugar) = LCASE("GNP")) } ORDER BY ?nombre
