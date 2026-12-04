@@ -4,7 +4,6 @@ import getpass
 import hashlib
 import os
 import re
-import shutil
 import sys
 from pathlib import Path
 
@@ -32,8 +31,6 @@ def initialize_admin(target):
     try:
         repo = Repository(store)
         from semantic.service.queries import run
-        from semantic.service.vocabulary import S
-        from rdflib import Literal
         # Se comprueba el rol explícito; no se conceden privilegios por inferencia.
         if bool(run(store.snapshot.data, "administrador_existe")):
             raise DomainError("Ya existe un administrador. Usa el registro administrativo autenticado.")

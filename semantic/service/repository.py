@@ -1,5 +1,4 @@
 from datetime import datetime, timedelta
-from decimal import Decimal
 from uuid import uuid4
 
 from rdflib import Literal, RDF, XSD
@@ -307,7 +306,7 @@ class Repository:
 
     def delete(self, kind, identifier, actor_id):
         def operation(g):
-            actor = require_actor(g, actor_id, "admin" if kind in ("concierto", "usuario") else None)
+            require_actor(g, actor_id, "admin" if kind in ("concierto", "usuario") else None)
             subject = resource(kind, identifier)
             if not exists(g, subject):
                 raise DomainError("Registro no encontrado.", 404)
