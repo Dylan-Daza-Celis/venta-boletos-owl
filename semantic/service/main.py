@@ -44,7 +44,7 @@ def create_app(provided_store=None, token=None):
 
     @app.get("/health", dependencies=[Depends(internal)])
     def health():
-        return {"status": "ready", "storage": "RDF/Turtle", "reasoner": "OWL 2 RL + RDFS",
+        return {"status": "ready", "storage": "RDF/Turtle", "reasoner": "Owlready2 + HermiT",
                 "instance": os.getenv("SEMANTIC_INSTANCE", "manual")}
 
     @app.post("/shutdown", dependencies=[Depends(internal)])

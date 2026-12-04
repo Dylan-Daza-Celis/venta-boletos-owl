@@ -1,6 +1,17 @@
 # Sonora
 
-Requiere Node.js 18.17 o superior y Python 3.11 o superior. Ejecuta los comandos desde la raíz del proyecto.
+Requiere Node.js 18.17 o superior, Python 3.11 o superior y Java 11 o superior
+(se recomienda un JDK LTS, Java 17 o 21). Owlready2 utiliza el HermiT incluido;
+RDFLib conserva la carga de datos y las consultas SPARQL.
+
+Comprueba Java antes de instalar:
+
+```sh
+java -version
+```
+
+Si Java no está en `PATH`, configura `JAVA_HOME` o `SONORA_JAVA_EXE` en `.env`.
+`npm run setup` comprueba Java y sus dependencias sin instalar Java globalmente.
 
 ## Instalar
 

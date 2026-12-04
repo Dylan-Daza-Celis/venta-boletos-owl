@@ -1,7 +1,8 @@
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
-const { root, python } = require('./runtime');
+const { root, python, loadEnv } = require('./runtime');
+loadEnv();
 function run(executable, args) {
   const child = spawnSync(executable, args, { cwd: root, stdio: 'inherit', windowsHide: true });
   if (child.error || child.status !== 0) throw child.error || new Error(`Falló ${executable}`);
@@ -14,5 +15,6 @@ try {
     run(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), ['-m', 'venv', '.venv']);
   }
   run(python(), ['-m', 'pip', 'install', '-r', 'requirements.lock.txt']);
+  run(python(), ['-m', 'semantic.service.reasoner', '--check-java']);
   console.log('Instalación lista. Usa npm start. Para una instalación sin datos: npm run init:demo y npm run init:admin.');
 } catch (error) { console.error(error.message); process.exit(1); }

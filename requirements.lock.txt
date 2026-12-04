@@ -5,7 +5,7 @@ click==8.5.1
 fastapi==0.121.3
 h11==0.16.0
 idna==3.20
-owlrl==7.1.4
+owlready2==0.51
 pydantic==2.14.4
 pydantic_core==2.50.5
 pyparsing==3.2.3
