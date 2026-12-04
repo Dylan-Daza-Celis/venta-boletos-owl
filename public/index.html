@@ -679,7 +679,7 @@
             Crear evento
           </button>
           <a class="action-button" id="catalog-link" href="/catalogo" hidden
-            >Catálogo semántico</a
+            >Catálogo</a
           >
           <a
             class="action-button"
@@ -687,32 +687,19 @@
             href="/semantic/conciertos.rdf"
             target="_blank"
             hidden
-            >Modelo RDF/RDFS</a
+            >Relaciones RDF</a
           >
-          <a class="action-button semantic-admin" href="/api/semantica/export/owl" hidden>Ontología OWL</a>
-          <a class="action-button semantic-admin" href="/semantica.html#consultas" hidden>Consultas SPARQL</a>
-          <a class="action-button semantic-admin" href="/semantica.html#razonamiento" hidden>Razonamiento semántico</a>
           <a class="action-button" href="/profile.html">Editar perfil</a>
         </div>
       </div>
 
-      <section class="panel" aria-labelledby="search-title">
-        <h2 id="search-title">Búsqueda semántica</h2>
-        <form class="form" id="semantic-search">
-          <label>Nombre<input name="nombre" maxlength="120"></label>
-          <label>Artista<input name="artista" maxlength="120"></label>
-          <label>Recinto<input name="recinto" maxlength="120"></label>
-          <label>Desde<input name="fechaDesde" type="date"></label>
-          <label>Hasta<input name="fechaHasta" type="date"></label>
-          <label>Precio mínimo<input name="precioMin" type="number" min="0" max="10000000" step="0.01"></label>
-          <label>Precio máximo<input name="precioMax" type="number" min="0" max="10000000" step="0.01"></label>
-          <label>Disponibilidad<select name="disponibilidad"><option value="">Cualquiera</option><option value="true">Con existencias</option><option value="false">Sin existencias</option></select></label>
-          <label>Estado<select name="estado"><option value="todos">Todos</option><option value="actuales">Actuales</option><option value="anunciados">Anunciados</option><option value="terminados">Terminados</option></select></label>
-          <label>Orden<select name="orden"><option value="nombre">Nombre</option><option value="fecha">Fecha</option><option value="precio">Menor precio</option><option value="precio_desc">Mayor precio</option></select></label>
-          <button type="submit">Buscar conciertos</button><button type="reset" class="secondary">Limpiar filtros</button>
-        </form>
-        <p id="search-status" role="status" aria-live="polite"></p>
-      </section>
+      <form class="report-toolbar" id="concert-search-form" role="search">
+        <label>Buscar conciertos
+          <input id="concert-search" name="q" type="search" maxlength="120" placeholder="Nombre, artista o lugar">
+        </label>
+        <button class="secondary" type="submit">Buscar</button>
+      </form>
+      <p id="search-status" role="status" aria-live="polite"></p>
       <section class="panel">
         <h2>Eventos actuales</h2>
         <div id="concerts" class="cards"></div>
@@ -1240,22 +1227,24 @@
           : "";
       }
 
+      let catalogRequest = 0;
       async function loadCatalog() {
+        const request = ++catalogRequest;
         const status = $("search-status");
         status.textContent = "Buscando conciertos…";
-        const params = new URLSearchParams(new FormData($("semantic-search")));
-        const wantedState = params.get("estado");
+        const term = $("concert-search").value.trim();
         try {
           const groups = await Promise.all(["actuales", "anunciados", "terminados"].map(async (state) => {
-            if (wantedState !== "todos" && wantedState !== state) return [state, []];
-            const search = new URLSearchParams(params); search.set("estado", state);
+            if (state === "terminados" && currentUser?.rol !== "admin") return [state, []];
+            const search = new URLSearchParams({ q: term, estado: state });
             return [state, await api(`/api/conciertos?${search}`)];
           }));
+          if (request !== catalogRequest) return;
           catalogGroups = Object.fromEntries(groups);
           render();
           const count = groups.reduce((total, entry) => total + entry[1].length, 0);
-          status.textContent = count ? `${count} concierto(s) encontrados.` : "No hay conciertos con estos filtros.";
-        } catch (error) { status.textContent = error.message; }
+          status.textContent = count ? `${count} concierto(s) encontrados.` : "No hay conciertos con esta búsqueda.";
+        } catch (error) { if (request === catalogRequest) status.textContent = error.message; }
       }
 
       async function loadPurchases() {
@@ -1557,7 +1546,6 @@
 
           [concerts, images, purchases] = await Promise.all([api("/api/conciertos"), api("/api/imagenes"), api(`/api/compras?${new URLSearchParams({ conciertoId: $("purchase-event-filter").value })}`)]);
           if (currentUser.rol === "admin") reportableConcerts = await api("/api/conciertos?estado=reportables");
-          document.querySelectorAll('.semantic-admin').forEach(link => link.hidden = currentUser.rol !== 'admin');
           const displayName = currentUser.nombre || currentUser.username;
           $("welcome-message").textContent =
             `¡Bienvenido de nuevo, ${displayName} - @${currentUser.username}!`;
@@ -1713,8 +1701,13 @@
       $("user-search").addEventListener("input", () => {
         clearTimeout(userSearchTimer); userSearchTimer = setTimeout(loadUsers, 250);
       });
-      $("semantic-search").addEventListener("submit", event => { event.preventDefault(); loadCatalog(); });
-      $("semantic-search").addEventListener("reset", () => setTimeout(loadCatalog, 0));
+      let concertSearchTimer;
+      $("concert-search-form").addEventListener("submit", event => {
+        event.preventDefault(); clearTimeout(concertSearchTimer); loadCatalog();
+      });
+      $("concert-search").addEventListener("input", () => {
+        clearTimeout(concertSearchTimer); concertSearchTimer = setTimeout(loadCatalog, 250);
+      });
       $("user-page-size").addEventListener("change", () => {
         userPage = 1;
         loadUsers();

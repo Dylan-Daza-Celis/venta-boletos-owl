@@ -1,8 +1,8 @@
 PREFIX s: <http://sonora.local/conciertos#>
 SELECT DISTINCT ?concierto ?id ?nombre ?artista ?lugar ?fecha ?hora ?descripcion ?imagen ?proximamente ?inicio ?estado ?precioMin
 WHERE {
-  ?concierto a s:Concierto; s:id ?id; s:nombre ?nombre;
-      s:esInterpretadoPor/s:nombre ?artista; s:seRealizaEn/s:nombre ?lugar;
+  ?concierto a s:Evento; s:id ?id; s:nombre ?nombre;
+      s:tieneParticipante/s:nombre ?artista; s:seRealizaEn/s:nombre ?lugar;
       s:proximamente ?proximamente.
   OPTIONAL { ?concierto s:fecha ?fecha }
   OPTIONAL { ?concierto s:hora ?hora }
@@ -12,6 +12,7 @@ WHERE {
   OPTIONAL { SELECT ?concierto (MIN(?p) AS ?precioMin) WHERE { ?concierto s:tieneBoleto/s:precio ?p } GROUP BY ?concierto }
   BIND(IF(?proximamente, "anunciados", IF(?inicio <= ?now, "terminados", "actuales")) AS ?estado)
   FILTER(!BOUND(?wantedId) || ?id = ?wantedId)
+  FILTER(!BOUND(?search) || CONTAINS(LCASE(CONCAT(?nombre, " ", ?artista, " ", ?lugar)), LCASE(?search)))
   FILTER(!BOUND(?name) || CONTAINS(LCASE(?nombre), LCASE(?name)))
   FILTER(!BOUND(?artist) || CONTAINS(LCASE(?artista), LCASE(?artist)))
   FILTER(!BOUND(?venue) || CONTAINS(LCASE(?lugar), LCASE(?venue)))

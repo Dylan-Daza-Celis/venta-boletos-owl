@@ -1,13 +1,11 @@
-import hashlib
-import hmac
 import os
 import tempfile
 import threading
 from dataclasses import dataclass
 from pathlib import Path
 
-from rdflib import RDF, OWL, Literal, Namespace
-from .vocabulary import ROOT, S, graph, resource
+from rdflib import Literal
+from .vocabulary import ROOT, graph
 from .queries import rows, run
 from .reasoner import expand
 from .validation import DomainError
@@ -20,10 +18,6 @@ class Snapshot:
     inferred: object
     delta: object
     elapsed_ms: float
-    academic_explicit: object
-    academic_inferred: object
-    academic_delta: object
-    public: object
 
 
 def atomic_write(path, content):
@@ -82,7 +76,6 @@ class GraphStore:
             raise RuntimeError("No existe la base RDF. Ejecuta npm run init:demo o npm run migrate.")
         self.mutex = threading.RLock()
         self.writer = WriterLock(self.path)
-        self.projection_key = os.urandom(32)
         try:
             self.ontology = graph().parse(ROOT / "semantic" / "sonora.owl", format="xml")
             self.snapshot = self.build(graph().parse(self.path, format="turtle"))
@@ -92,31 +85,6 @@ class GraphStore:
 
     def close(self):
         self.writer.close()
-
-    def pseudonym(self, node, kind):
-        identifier = hmac.new(self.projection_key, str(node).encode(), hashlib.sha256).hexdigest()[:24]
-        return resource("academico_" + kind, identifier)
-
-    def project(self, data):
-        public = graph()
-        public += run(data, "publico").graph
-        academic = graph()
-        academic += public
-        # Lista positiva: ninguna propiedad privada ni IRI de usuario/compra sale del almacén.
-        users = rows(data, "proyeccion_usuarios")
-        for row in users:
-            subject = self.pseudonym(row["user"], "usuario")
-            academic.add((subject, RDF.type, row["class"]))
-            academic.add((subject, RDF.type, OWL.NamedIndividual))
-            academic.set((subject, S.nombre, Literal("Cuenta académica", datatype=Namespace("http://www.w3.org/2001/XMLSchema#").string)))
-        for row in rows(data, "proyeccion_compras"):
-            subject = self.pseudonym(row["purchase"], "compra")
-            academic.add((subject, RDF.type, S.Compra))
-            academic.add((subject, RDF.type, OWL.NamedIndividual))
-            academic.add((subject, S.realizadaPor, self.pseudonym(row["user"], "usuario")))
-            for prop, key in ((S.correspondeAConcierto, "concert"), (S.adquiereBoleto, "ticket"), (S.cantidad, "quantity")):
-                academic.add((subject, prop, row[key]))
-        return public, academic
 
     def build(self, data):
         explicit, inferred, delta, elapsed = expand(self.ontology, data)
@@ -128,9 +96,7 @@ class GraphStore:
         for _, _, term in data:
             if isinstance(term, Literal) and term.ill_typed:
                 raise DomainError("Literal RDF con tipo o valor inválido.")
-        public, academic = self.project(data)
-        ae, ai, ad, _ = expand(self.ontology, academic)
-        return Snapshot(data, explicit, inferred, delta, elapsed, ae, ai, ad, public)
+        return Snapshot(data, explicit, inferred, delta, elapsed)
 
     def transact(self, operation):
         with self.mutex:

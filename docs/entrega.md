@@ -1,5 +1,7 @@
 # Entrega de la migración semántica
 
+> Registro histórico de la implementación 02. La interfaz y el estado operativo vigentes se describen en [Implementación 03](implementacion-03.md); las pantallas académicas enumeradas en este registro fueron retiradas.
+
 Implementación realizada en `feature/web-semantica-owl`, sobre el commit local de `master` `e63fd542f2e784aff5f1322fa68f0c1d297100b5`. No se hizo merge ni push.
 
 Se conservaron e incorporaron las pantallas locales de acceso, perfil y registro administrativo sin cambiar su contenido; son necesarias para reproducir el registro completo en un clon limpio. La interfaz principal y el servidor parten de los cambios locales existentes. El respaldo de archivos, estado de Git y diffs originales está en `.private/initial/`, excluido de Git.

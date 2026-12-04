@@ -13,7 +13,7 @@ PREFIX s: <http://sonora.local/conciertos#>
 SELECT DISTINCT ?concierto ?nombre WHERE { ?concierto a s:Concierto; s:nombre ?nombre } ORDER BY ?nombre
 ```
 
-Resultado real: **13 filas** con razonamiento; **13** sin razonamiento. Tiempo: 10.403 ms. Razonamiento requerido: no.
+Resultado real: **13 filas** con razonamiento; **13** sin razonamiento. Tiempo: 10.046 ms. Razonamiento requerido: no.
 
 ## PC02 · ¿Qué eventos están relacionados con un artista?
 
@@ -29,7 +29,7 @@ SELECT DISTINCT ?evento ?nombre ?artista WHERE {
 } ORDER BY ?nombre
 ```
 
-Resultado real: **13 filas** con razonamiento; **0** sin razonamiento. Tiempo: 33.006 ms. Razonamiento requerido: sí.
+Resultado real: **13 filas** con razonamiento; **0** sin razonamiento. Tiempo: 30.443 ms. Razonamiento requerido: sí.
 
 ## PC03 · ¿Qué conciertos se realizan en un recinto?
 
@@ -45,7 +45,7 @@ SELECT DISTINCT ?concierto ?nombre ?recinto WHERE {
 } ORDER BY ?nombre
 ```
 
-Resultado real: **13 filas** con razonamiento; **13** sin razonamiento. Tiempo: 28.648 ms. Razonamiento requerido: no.
+Resultado real: **13 filas** con razonamiento; **13** sin razonamiento. Tiempo: 33.811 ms. Razonamiento requerido: no.
 
 ## PC04 · ¿Qué conciertos están dentro de un intervalo de fechas?
 
@@ -61,7 +61,7 @@ SELECT DISTINCT ?concierto ?nombre ?fecha WHERE {
 } ORDER BY ?fecha
 ```
 
-Resultado real: **13 filas** con razonamiento; **13** sin razonamiento. Tiempo: 61.527 ms. Razonamiento requerido: no.
+Resultado real: **13 filas** con razonamiento; **13** sin razonamiento. Tiempo: 33.996 ms. Razonamiento requerido: no.
 
 ## PC05 · ¿Qué categorías tienen disponibilidad para comprar?
 
@@ -78,7 +78,7 @@ SELECT DISTINCT ?concierto ?nombre ?tipo ?precio ?disponibles WHERE {
 } ORDER BY ?precio
 ```
 
-Resultado real: **9 filas** con razonamiento; **9** sin razonamiento. Tiempo: 33.816 ms. Razonamiento requerido: no.
+Resultado real: **9 filas** con razonamiento; **9** sin razonamiento. Tiempo: 31.258 ms. Razonamiento requerido: no.
 
 ## PC06 · ¿Qué boletos cumplen un presupuesto máximo?
 
@@ -95,7 +95,7 @@ SELECT DISTINCT ?concierto ?nombre ?tipo ?precio WHERE {
 } ORDER BY ?precio
 ```
 
-Resultado real: **11 filas** con razonamiento; **11** sin razonamiento. Tiempo: 24.29 ms. Razonamiento requerido: no.
+Resultado real: **11 filas** con razonamiento; **11** sin razonamiento. Tiempo: 25.432 ms. Razonamiento requerido: no.
 
 ## PC07 · ¿Qué conciertos están anunciados?
 
@@ -108,7 +108,7 @@ PREFIX s: <http://sonora.local/conciertos#>
 SELECT DISTINCT ?concierto ?nombre WHERE { ?concierto a s:ConciertoAnunciado; s:nombre ?nombre } ORDER BY ?nombre
 ```
 
-Resultado real: **2 filas** con razonamiento; **0** sin razonamiento. Tiempo: 6.454 ms. Razonamiento requerido: sí.
+Resultado real: **2 filas** con razonamiento; **0** sin razonamiento. Tiempo: 6.803 ms. Razonamiento requerido: sí.
 
 ## PC08 · ¿Cuántos boletos se han vendido por concierto?
 
@@ -124,7 +124,7 @@ SELECT ?concierto ?nombre (SUM(COALESCE(?cantidad,0)) AS ?vendidos) WHERE {
 } GROUP BY ?concierto ?nombre ORDER BY DESC(?vendidos)
 ```
 
-Resultado real: **13 filas** con razonamiento; **13** sin razonamiento. Tiempo: 65.09 ms. Razonamiento requerido: no.
+Resultado real: **13 filas** con razonamiento; **13** sin razonamiento. Tiempo: 45.471 ms. Razonamiento requerido: no.
 
 ## PC09 · ¿Cuáles son los ingresos por concierto a precios actuales?
 
@@ -141,7 +141,7 @@ SELECT ?concierto ?nombre (SUM(COALESCE(?cantidad,0) * ?precio) AS ?ingresos) WH
 } GROUP BY ?concierto ?nombre ORDER BY DESC(?ingresos)
 ```
 
-Resultado real: **13 filas** con razonamiento; **13** sin razonamiento. Tiempo: 104.855 ms. Razonamiento requerido: no.
+Resultado real: **13 filas** con razonamiento; **13** sin razonamiento. Tiempo: 75.108 ms. Razonamiento requerido: no.
 
 ## PC10 · ¿Qué compras ha realizado un cliente anonimizado?
 
@@ -158,7 +158,7 @@ SELECT DISTINCT ?cliente ?compra ?concierto ?cantidad WHERE {
 } ORDER BY ?cliente ?compra
 ```
 
-Resultado real: **33 filas** con razonamiento; **0** sin razonamiento. Tiempo: 32.199 ms. Razonamiento requerido: sí.
+Resultado real: **33 filas** con razonamiento; **0** sin razonamiento. Tiempo: 28.056 ms. Razonamiento requerido: sí.
 
 ## PC11 · ¿Qué individuos pertenecen a Persona por inferencia?
 
@@ -171,7 +171,7 @@ PREFIX s: <http://sonora.local/conciertos#>
 SELECT DISTINCT ?persona WHERE { ?persona a s:Persona } ORDER BY ?persona
 ```
 
-Resultado real: **20 filas** con razonamiento; **0** sin razonamiento. Tiempo: 6.842 ms. Razonamiento requerido: sí.
+Resultado real: **21 filas** con razonamiento; **0** sin razonamiento. Tiempo: 8.366 ms. Razonamiento requerido: sí.
 
 ## PC12 · ¿Qué boletos pertenecen a un concierto por la inversa?
 
@@ -184,7 +184,7 @@ PREFIX s: <http://sonora.local/conciertos#>
 SELECT DISTINCT ?boleto ?concierto ?tipo WHERE { ?boleto a s:Boleto; s:perteneceAConcierto ?concierto; s:tipo ?tipo } ORDER BY ?concierto ?tipo
 ```
 
-Resultado real: **34 filas** con razonamiento; **0** sin razonamiento. Tiempo: 18.342 ms. Razonamiento requerido: sí.
+Resultado real: **34 filas** con razonamiento; **0** sin razonamiento. Tiempo: 14.093 ms. Razonamiento requerido: sí.
 
 ## PC13 · ¿Qué conciertos pertenecen a Evento sin declaración explícita?
 
@@ -197,7 +197,7 @@ PREFIX s: <http://sonora.local/conciertos#>
 SELECT DISTINCT ?evento ?nombre WHERE { ?evento a s:Evento; s:nombre ?nombre } ORDER BY ?nombre
 ```
 
-Resultado real: **13 filas** con razonamiento; **0** sin razonamiento. Tiempo: 10.587 ms. Razonamiento requerido: sí.
+Resultado real: **13 filas** con razonamiento; **0** sin razonamiento. Tiempo: 8.695 ms. Razonamiento requerido: sí.
 
 ## PC14 · ¿Cuál es el precio promedio, mínimo y máximo por concierto?
 
@@ -212,7 +212,7 @@ SELECT ?concierto ?nombre (AVG(?precio) AS ?promedio) (MIN(?precio) AS ?minimo) 
 } GROUP BY ?concierto ?nombre ORDER BY ?nombre
 ```
 
-Resultado real: **13 filas** con razonamiento; **13** sin razonamiento. Tiempo: 36.635 ms. Razonamiento requerido: no.
+Resultado real: **13 filas** con razonamiento; **13** sin razonamiento. Tiempo: 32.011 ms. Razonamiento requerido: no.
 
 ## PC15 · ¿Qué conciertos no tienen compras registradas?
 
@@ -228,7 +228,7 @@ SELECT DISTINCT ?concierto ?nombre WHERE {
 } ORDER BY ?nombre
 ```
 
-Resultado real: **2 filas** con razonamiento; **2** sin razonamiento. Tiempo: 27.945 ms. Razonamiento requerido: no.
+Resultado real: **2 filas** con razonamiento; **2** sin razonamiento. Tiempo: 23.765 ms. Razonamiento requerido: no.
 
 PC10 utiliza IRIs académicas efímeras, seleccionables desde los resultados; nunca las IRIs privadas de usuarios. PC13 consulta directamente `a s:Evento`, sin rutas que sustituyan al razonador.
 

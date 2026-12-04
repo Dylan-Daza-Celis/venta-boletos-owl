@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from semantic.service.graph_store import GraphStore, atomic_write
-from semantic.service.academic import Academic, question_list
+from semantic.evaluation.queries import Academic, question_list
 from semantic.service.vocabulary import ROOT
 
 

@@ -3,18 +3,18 @@
     "clases": 11,
     "propiedadesObjeto": 10,
     "propiedadesDatos": 31,
-    "individuos": 118,
-    "tripletasABox": 1067,
+    "individuos": 119,
+    "tripletasABox": 1073,
     "tripletasTBox": 356,
-    "tripletasExplicitas": 1423,
-    "tripletasInferidas": 3932,
-    "tripletasExpandidas": 5355,
-    "inferenciasDominio": 147,
-    "inferenciasAuxiliares": 3785,
+    "tripletasExplicitas": 1429,
+    "tripletasInferidas": 3952,
+    "tripletasExpandidas": 5381,
+    "inferenciasDominio": 149,
+    "inferenciasAuxiliares": 3803,
     "razonador": "owlrl 7.1.4 · RDFS_OWLRL_Semantics (OWL 2 RL + RDFS)",
     "estado": "correcto",
-    "tiempoMs": 5239.941,
-    "individuosAcademicos": 118
+    "tiempoMs": 4188.598,
+    "individuosAcademicos": 119
   },
   "preguntas": [
     {
@@ -26,7 +26,7 @@
       "esperado": "Hechos registrados, con filtros y agregaciones indicados en SPARQL.",
       "filasExplicitas": 13,
       "filasInferidas": 13,
-      "tiempoMs": 10.403
+      "tiempoMs": 10.046
     },
     {
       "id": "pc02",
@@ -37,7 +37,7 @@
       "esperado": "Resultados del grafo académico; los tipos y relaciones deducidos requieren el cierre OWL-RL.",
       "filasExplicitas": 0,
       "filasInferidas": 13,
-      "tiempoMs": 33.006
+      "tiempoMs": 30.443
     },
     {
       "id": "pc03",
@@ -48,7 +48,7 @@
       "esperado": "Hechos registrados, con filtros y agregaciones indicados en SPARQL.",
       "filasExplicitas": 13,
       "filasInferidas": 13,
-      "tiempoMs": 28.648
+      "tiempoMs": 33.811
     },
     {
       "id": "pc04",
@@ -59,7 +59,7 @@
       "esperado": "Hechos registrados, con filtros y agregaciones indicados en SPARQL.",
       "filasExplicitas": 13,
       "filasInferidas": 13,
-      "tiempoMs": 61.527
+      "tiempoMs": 33.996
     },
     {
       "id": "pc05",
@@ -70,7 +70,7 @@
       "esperado": "Hechos registrados, con filtros y agregaciones indicados en SPARQL.",
       "filasExplicitas": 9,
       "filasInferidas": 9,
-      "tiempoMs": 33.816
+      "tiempoMs": 31.258
     },
     {
       "id": "pc06",
@@ -81,7 +81,7 @@
       "esperado": "Hechos registrados, con filtros y agregaciones indicados en SPARQL.",
       "filasExplicitas": 11,
       "filasInferidas": 11,
-      "tiempoMs": 24.29
+      "tiempoMs": 25.432
     },
     {
       "id": "pc07",
@@ -92,7 +92,7 @@
       "esperado": "Resultados del grafo académico; los tipos y relaciones deducidos requieren el cierre OWL-RL.",
       "filasExplicitas": 0,
       "filasInferidas": 2,
-      "tiempoMs": 6.454
+      "tiempoMs": 6.803
     },
     {
       "id": "pc08",
@@ -103,7 +103,7 @@
       "esperado": "Hechos registrados, con filtros y agregaciones indicados en SPARQL.",
       "filasExplicitas": 13,
       "filasInferidas": 13,
-      "tiempoMs": 65.09
+      "tiempoMs": 45.471
     },
     {
       "id": "pc09",
@@ -114,7 +114,7 @@
       "esperado": "Hechos registrados, con filtros y agregaciones indicados en SPARQL.",
       "filasExplicitas": 13,
       "filasInferidas": 13,
-      "tiempoMs": 104.855
+      "tiempoMs": 75.108
     },
     {
       "id": "pc10",
@@ -125,7 +125,7 @@
       "esperado": "Resultados del grafo académico; los tipos y relaciones deducidos requieren el cierre OWL-RL.",
       "filasExplicitas": 0,
       "filasInferidas": 33,
-      "tiempoMs": 32.199
+      "tiempoMs": 28.056
     },
     {
       "id": "pc11",
@@ -135,8 +135,8 @@
       "razonamiento": true,
       "esperado": "Resultados del grafo académico; los tipos y relaciones deducidos requieren el cierre OWL-RL.",
       "filasExplicitas": 0,
-      "filasInferidas": 20,
-      "tiempoMs": 6.842
+      "filasInferidas": 21,
+      "tiempoMs": 8.366
     },
     {
       "id": "pc12",
@@ -147,7 +147,7 @@
       "esperado": "Resultados del grafo académico; los tipos y relaciones deducidos requieren el cierre OWL-RL.",
       "filasExplicitas": 0,
       "filasInferidas": 34,
-      "tiempoMs": 18.342
+      "tiempoMs": 14.093
     },
     {
       "id": "pc13",
@@ -158,7 +158,7 @@
       "esperado": "Resultados del grafo académico; los tipos y relaciones deducidos requieren el cierre OWL-RL.",
       "filasExplicitas": 0,
       "filasInferidas": 13,
-      "tiempoMs": 10.587
+      "tiempoMs": 8.695
     },
     {
       "id": "pc14",
@@ -169,7 +169,7 @@
       "esperado": "Hechos registrados, con filtros y agregaciones indicados en SPARQL.",
       "filasExplicitas": 13,
       "filasInferidas": 13,
-      "tiempoMs": 36.635
+      "tiempoMs": 32.011
     },
     {
       "id": "pc15",
@@ -180,7 +180,7 @@
       "esperado": "Hechos registrados, con filtros y agregaciones indicados en SPARQL.",
       "filasExplicitas": 2,
       "filasInferidas": 2,
-      "tiempoMs": 27.945
+      "tiempoMs": 23.765
     }
   ],
   "demostraciones": [
@@ -209,8 +209,8 @@
       "id": "pc11",
       "axiomas": "Cliente/Administrador rdfs:subClassOf Usuario rdfs:subClassOf Persona",
       "sinInferencias": 0,
-      "conInferencias": 20,
-      "nuevos": 20
+      "conInferencias": 21,
+      "nuevos": 21
     },
     {
       "id": "pc12",
