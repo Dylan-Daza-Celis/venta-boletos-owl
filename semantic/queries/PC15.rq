@@ -1,2 +1,0 @@
-PREFIX s: <http://sonora.local/conciertos#>
-SELECT (AVG(?precio) AS ?promedio) WHERE { ?boleto a s:Boleto ; s:precio ?precio . }

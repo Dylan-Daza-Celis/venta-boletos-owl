@@ -1,2 +1,0 @@
-PREFIX s: <http://sonora.local/conciertos#>
-SELECT ?concierto ?boleto ?tipo ?precio WHERE { ?concierto s:ofrece ?boleto . ?boleto s:tieneTipo ?tipo ; s:precio ?precio . } ORDER BY ?concierto ?tipo

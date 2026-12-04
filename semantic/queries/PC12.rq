@@ -1,2 +1,0 @@
-PREFIX s: <http://sonora.local/conciertos#>
-SELECT DISTINCT ?concierto WHERE { ?concierto a s:ConciertoConDisponibilidad . }

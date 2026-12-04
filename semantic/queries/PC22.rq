@@ -1,5 +1,0 @@
-PREFIX s: <http://sonora.local/conciertos#>
-SELECT DISTINCT ?comprador ?artista WHERE {
-  { SELECT DISTINCT ?comprador WHERE { ?comprador a s:Comprador . } LIMIT 100 }
-  ?comprador s:realizaCompra/s:correspondeA/s:tieneArtista ?artista .
-}

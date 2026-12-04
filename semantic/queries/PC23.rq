@@ -1,2 +1,0 @@
-PREFIX s: <http://sonora.local/conciertos#>
-ASK WHERE { ?concierto a s:ConciertoAccesible . }

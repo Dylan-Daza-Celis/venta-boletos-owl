@@ -69,6 +69,24 @@
           p { line-height: 1.5; }
           .muted { color: var(--muted); }
 
+          .catalog-link {
+            display: inline-grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            margin-top: 16px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: var(--panel);
+            color: var(--text);
+            font-weight: 800;
+            font-size: 25px;
+            line-height: 1;
+            text-decoration: none;
+          }
+
+          .catalog-link:hover { background: var(--card); }
+
           .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
@@ -128,12 +146,13 @@
           <div class="eyebrow">SONORA · XML + XSLT</div>
           <h1>Catálogo de conciertos</h1>
           <p class="muted">Vista generada con XSLT a partir del almacenamiento XML.</p>
+          <a class="catalog-link" href="/" title="Regresar a la página principal" aria-label="Regresar a la página principal">&#8592;</a>
         </header>
 
         <main>
-          <h2>Próximos conciertos</h2>
+          <h2>Eventos actuales</h2>
           <div class="grid">
-            <xsl:for-each select="eventos/conciertos/concierto">
+            <xsl:for-each select="eventos/conciertos/concierto[not(proximamente = 'true')]">
               <article class="concert">
                 <xsl:choose>
                   <xsl:when test="imagen"><img class="concert-image" src="{imagen}" alt="Imagen de {nombre}"/></xsl:when>
@@ -143,8 +162,8 @@
                   <h3><xsl:value-of select="nombre"/></h3>
                   <p><strong><xsl:value-of select="artista"/></strong></p>
                   <p>
-                    📍 <xsl:value-of select="lugar"/><br/>
-                    📅 <xsl:value-of select="fecha"/> · <xsl:value-of select="hora"/>
+                    Lugar: <xsl:value-of select="lugar"/><br/>
+                    Fecha y hora: <xsl:value-of select="fecha"/> · <xsl:value-of select="hora"/>
                   </p>
                   <xsl:for-each select="boletos/boleto">
                     <div class="ticket">
@@ -156,8 +175,28 @@
                 </div>
               </article>
             </xsl:for-each>
-            <xsl:if test="not(eventos/conciertos/concierto)">
-              <p class="muted">Aún no hay conciertos publicados.</p>
+            <xsl:if test="not(eventos/conciertos/concierto[not(proximamente = 'true')])">
+              <p class="muted">Aún no hay eventos actuales.</p>
+            </xsl:if>
+          </div>
+
+          <h2>Próximamente</h2>
+          <div class="grid">
+            <xsl:for-each select="eventos/conciertos/concierto[proximamente = 'true']">
+              <article class="concert">
+                <xsl:choose>
+                  <xsl:when test="imagen"><img class="concert-image" src="{imagen}" alt="Imagen de {nombre}"/></xsl:when>
+                  <xsl:otherwise><div class="concert-placeholder">SONORA</div></xsl:otherwise>
+                </xsl:choose>
+                <div class="concert-content">
+                  <h3><xsl:value-of select="nombre"/></h3>
+                  <p><strong><xsl:value-of select="artista"/></strong></p>
+                  <p>Fecha: <xsl:value-of select="fecha"/></p>
+                </div>
+              </article>
+            </xsl:for-each>
+            <xsl:if test="not(eventos/conciertos/concierto[proximamente = 'true'])">
+              <p class="muted">Aún no hay eventos próximos.</p>
             </xsl:if>
           </div>
 
