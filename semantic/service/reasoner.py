@@ -8,6 +8,7 @@ from pathlib import Path
 from time import perf_counter
 
 import owlready2
+from rdflib import BNode, Literal, OWL, RDF, RDFS, URIRef, XSD
 from owlready2 import (
     OwlReadyInconsistentOntologyError,
     OwlReadyJavaError,
@@ -15,7 +16,42 @@ from owlready2 import (
     sync_reasoner,
 )
 
-from .vocabulary import graph
+from .vocabulary import S, graph
+
+
+def _hierarchy(graph, relation, equivalent):
+    parents = {}
+    for child, parent in graph.subject_objects(relation):
+        if isinstance(child, URIRef) and isinstance(parent, URIRef):
+            parents.setdefault(child, set()).add(parent)
+    for left, right in graph.subject_objects(equivalent):
+        if isinstance(left, URIRef) and isinstance(right, URIRef):
+            parents.setdefault(left, set()).add(right)
+            parents.setdefault(right, set()).add(left)
+
+    def ancestors(entity):
+        result = set()
+        pending = list(parents.get(entity, ()))
+        while pending:
+            parent = pending.pop()
+            if parent not in result:
+                result.add(parent)
+                pending.extend(parents.get(parent, ()))
+        return result
+
+    return ancestors
+
+
+def _materialize_hierarchies(inferred):
+    superclasses = _hierarchy(inferred, RDFS.subClassOf, OWL.equivalentClass)
+    for subject, _, class_ in list(inferred.triples((None, RDF.type, None))):
+        for parent in superclasses(class_):
+            inferred.add((subject, RDF.type, parent))
+
+    superproperties = _hierarchy(inferred, RDFS.subPropertyOf, OWL.equivalentProperty)
+    for subject, predicate, value in list(inferred):
+        for parent in superproperties(predicate):
+            inferred.add((subject, parent, value))
 
 
 @lru_cache(maxsize=1)
@@ -77,15 +113,27 @@ def expand(ontology, data):
         for triple in source:
             explicit.add(triple)
 
+    # Keep HermiT's datatype workaround confined to this staging graph.
+    unsupported_datatypes = {XSD.date, XSD.time, XSD.dateTime}
+    reasoner_input = graph()
+    for subject, predicate, value in explicit:
+        if isinstance(value, Literal) and value.datatype in unsupported_datatypes:
+            value = Literal(str(value), datatype=XSD.string)
+        elif value in unsupported_datatypes:
+            value = XSD.string
+        reasoner_input.add((subject, predicate, value))
+
     configure_java()
 
     world = World()
     try:
+        onto = world.get_ontology(str(S))
         owl_graph = world.as_rdflib_graph()
-        owl_graph.parse(
-            data=explicit.serialize(format="xml", encoding="utf-8"),
-            format="xml",
-        )
+        with onto:
+            owl_graph.parse(
+                data=reasoner_input.serialize(format="xml", encoding="utf-8"),
+                format="xml",
+            )
 
         started = perf_counter()
         try:
@@ -97,7 +145,32 @@ def expand(ontology, data):
         elapsed = round((perf_counter() - started) * 1000, 3)
 
         inferred = graph()
-        inferred += owl_graph
+        inferred += explicit
+        reasoner_input_triples = set(reasoner_input)
+        unsupported_ranges = {
+            prop: datatype
+            for prop, datatype in ontology.subject_objects(RDFS.range)
+            if datatype in unsupported_datatypes
+        }
+        for subject, predicate, value in owl_graph:
+            if (subject, predicate, value) in reasoner_input_triples:
+                continue
+            if (
+                isinstance(subject, BNode)
+                or isinstance(predicate, BNode)
+                or isinstance(value, BNode)
+                or (predicate == RDF.type and value == OWL.Ontology)
+            ):
+                continue
+            original_datatype = unsupported_ranges.get(predicate)
+            if (
+                isinstance(value, Literal)
+                and value.datatype == XSD.string
+                and original_datatype
+            ):
+                value = Literal(str(value), datatype=original_datatype)
+            inferred.add((subject, predicate, value))
+        _materialize_hierarchies(inferred)
         delta = inferred - explicit
         return explicit, inferred, delta, elapsed
     finally:

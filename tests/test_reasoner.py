@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 
-from rdflib import Literal, RDF, XSD
+from rdflib import Literal, RDF, RDFS, XSD
 
 from semantic.service.queries import rows
 from semantic.service.reasoner import expand
@@ -42,6 +42,18 @@ class ReasonerIntegrationTests(unittest.TestCase):
         data.add((purchase, S.fechaCompra, Literal("2026-12-03T12:00:00Z", datatype=XSD.dateTime)))
 
         _, inferred, delta, _ = expand(ontology, data)
+
+        self.assertLessEqual(set(ontology), set(inferred))
+        for triple in (
+            (S.fecha, RDFS.range, XSD.date),
+            (S.hora, RDFS.range, XSD.time),
+            (S.inicio, RDFS.range, XSD.dateTime),
+            (concert, S.fecha, Literal("2027-04-15", datatype=XSD.date)),
+            (concert, S.hora, Literal("20:00:00", datatype=XSD.time)),
+            (concert, S.inicio, Literal("2027-04-16T02:00:00Z", datatype=XSD.dateTime)),
+        ):
+            with self.subTest(preserved_triple=triple):
+                self.assertIn(triple, inferred)
 
         expected = (
             (concert, RDF.type, S.Evento),
