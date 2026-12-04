@@ -1,2 +1,0 @@
-# Opcional: usa Chrome o Edge instalado; no requiere descargar un navegador.
-playwright==1.57.0

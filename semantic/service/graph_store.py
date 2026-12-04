@@ -73,7 +73,7 @@ class GraphStore:
     def __init__(self, path=None):
         self.path = Path(path or os.getenv("KNOWLEDGE_FILE", ROOT / "data" / "knowledge.ttl")).resolve()
         if not self.path.exists():
-            raise RuntimeError("No existe la base RDF. Ejecuta npm run init:demo o npm run migrate.")
+            raise RuntimeError("No existe la base RDF. Ejecuta npm run init:demo y npm run init:admin.")
         self.mutex = threading.RLock()
         self.writer = WriterLock(self.path)
         try:

@@ -14,5 +14,5 @@ try {
     run(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), ['-m', 'venv', '.venv']);
   }
   run(python(), ['-m', 'pip', 'install', '-r', 'requirements.lock.txt']);
-  console.log('Instalación lista. Usa npm run migrate o npm run init:demo, y después npm start.');
+  console.log('Instalación lista. Usa npm start. Para una instalación sin datos: npm run init:demo y npm run init:admin.');
 } catch (error) { console.error(error.message); process.exit(1); }
