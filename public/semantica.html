@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sonora · Web Semántica</title><link rel="stylesheet" href="/semantica.css">
+  <script src="/semantica.js" defer></script>
+</head>
+<body>
+  <header><div class="eyebrow">SONORA · WEB SEMÁNTICA</div><h1>La música, <span>conectada.</span></h1>
+    <p>Explora el conocimiento que hace posible cada concierto.</p><a href="/">Volver a Sonora</a></header>
+  <main>
+    <nav aria-label="Secciones"><a href="#resumen">Base de conocimiento</a><a href="#ontologia">Ontología</a>
+      <a href="#consultas">Consultas SPARQL</a><a href="#razonamiento">Razonamiento</a><a href="#exportaciones">Descargas</a></nav>
+    <p id="page-status" role="status" aria-live="polite">Cargando base de conocimiento…</p>
+    <section id="resumen"><h2>Base de conocimiento</h2><div id="stats" class="stats"></div>
+      <p id="reasoner-status"></p><p>La ABox almacena hechos explícitos en Turtle. El razonador expande una copia en memoria; las inferencias se recalculan después de cada cambio.</p></section>
+    <section id="ontologia"><h2>Explorador de ontología</h2>
+      <details open><summary>Jerarquía de clases</summary><div id="hierarchy" class="scroll"></div></details>
+      <details><summary>Propiedades, dominios, rangos e inversas</summary><div id="properties" class="scroll"></div></details>
+      <details><summary>Restricciones OWL</summary><div id="restrictions" class="scroll"></div></details>
+      <details><summary>Individuos públicos de ejemplo</summary><div id="individuals" class="scroll"></div></details>
+    </section>
+    <section id="consultas"><h2>Preguntas de competencia</h2>
+      <form id="question-form" class="grid">
+        <label class="wide">Pregunta<select id="question" name="pregunta"></select></label>
+        <label>Artista<input name="artista" placeholder="Todos los artistas" maxlength="120"></label>
+        <label>Recinto<input name="recinto" placeholder="Todos los recintos" maxlength="120"></label>
+        <label>Desde<input name="fechaDesde" type="date"></label><label>Hasta<input name="fechaHasta" type="date"></label>
+        <label>Presupuesto máximo<input name="presupuesto" type="number" min="0" max="10000000" step=".01" value="1000"></label>
+        <label>IRI del cliente académico<input name="cliente" placeholder="Todos los clientes anonimizados"></label>
+        <label>Grafo<select name="inferred"><option value="true">Con razonamiento</option><option value="false">Sin razonamiento</option></select></label>
+        <button type="submit">Ejecutar pregunta</button>
+      </form>
+      <p id="question-context"></p><pre id="question-source"></pre><p id="question-status" role="status"></p><div id="question-results" class="scroll"></div>
+      <p>PC09 calcula ingresos con los precios actuales. En PC15, la ausencia de compras registradas no constituye una negación lógica bajo el supuesto de mundo abierto.</p>
+    </section>
+    <section id="consola"><h2>Consola SPARQL</h2>
+      <p>Consulta el grafo académico sanitizado. Los clientes y compras usan identificadores anónimos, sin atributos de perfil ni credenciales.</p>
+      <form id="console-form"><label>Consulta de lectura<textarea id="console-query" rows="9" maxlength="16000" spellcheck="false">PREFIX s: &lt;http://sonora.local/conciertos#&gt;
+SELECT DISTINCT ?evento ?nombre
+WHERE { ?evento a s:Evento; s:nombre ?nombre }
+ORDER BY ?nombre</textarea></label>
+        <div class="actions"><label>Grafo<select id="console-graph"><option value="true">Con razonamiento</option><option value="false">Sin razonamiento</option></select></label>
+          <button type="submit">Ejecutar consulta</button></div>
+      </form>
+      <p>SELECT, ASK, CONSTRUCT y DESCRIBE · máximo 200 filas o tripletas · límite de 5 segundos. SERVICE, FROM, funciones externas y actualizaciones están bloqueados por el analizador.</p>
+      <p id="console-status" role="status"></p><div id="console-results" class="scroll"></div>
+    </section>
+    <section id="razonamiento"><h2>Conocimiento inferido</h2>
+      <form id="demo-form" class="actions"><label>Demostración<select id="demo">
+        <option value="pc13">Concierto → Evento</option><option value="pc11">Cliente → Usuario → Persona</option>
+        <option value="pc02">Intérprete → participante</option><option value="pc12">Boleto → concierto por inversa</option>
+        <option value="pc10">Compras por propiedad inversa</option><option value="pc07">Concierto anunciado por equivalencia OWL</option>
+      </select></label><button type="submit">Comparar grafos</button></form>
+      <p id="demo-status" role="status"></p><p id="demo-axioms"></p>
+      <div class="comparison"><div><h3>Sin razonamiento</h3><div id="demo-before" class="scroll"></div></div>
+        <div><h3>Con razonamiento</h3><div id="demo-after" class="scroll"></div></div></div>
+      <details open><summary>Resultados nuevos</summary><div id="demo-difference" class="scroll"></div></details>
+      <details><summary>Tripletas inferidas relevantes</summary><div id="demo-triples" class="scroll"></div></details>
+    </section>
+    <section id="exportaciones"><h2>Exportaciones académicas</h2><div class="actions">
+      <a class="button" href="/api/semantica/export/owl">Ontología OWL con individuos</a>
+      <a class="button" href="/api/semantica/export/rdfs">Modelo RDF/RDFS</a>
+      <a class="button" href="/api/semantica/export/public.ttl">RDF público</a>
+      <a class="button" href="/api/semantica/export/inferred.ttl">Grafo inferido sanitizado</a>
+      <a class="button" href="/api/semantica/export/queries.zip">Consultas SPARQL</a>
+    </div><p>Abre el archivo OWL descargado en Protégé para revisar clases, propiedades, restricciones e individuos autorizados.</p></section>
+  </main>
+</body>
+</html>

@@ -1,5 +1,0 @@
-PREFIX s: <http://sonora.local/conciertos#>
-SELECT DISTINCT ?entidad ?nombre ?categoria WHERE {
-  { ?entidad a s:Artista . BIND("Artista" AS ?categoria) } UNION { ?entidad a s:Recinto . BIND("Recinto" AS ?categoria) }
-  ?entidad s:nombre ?nombre .
-} ORDER BY ?categoria ?nombre
