@@ -9,57 +9,46 @@
   <!-- 3. Clases -->
   <rdfs:Class rdf:about="#Administrador">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
-    <rdfs:comment xml:lang="es">Cuenta con rol operativo admin; no compra boletos.</rdfs:comment>
     <rdfs:label xml:lang="es">Administrador</rdfs:label>
   </rdfs:Class>
   <rdfs:Class rdf:about="#Artista">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
-    <rdfs:comment xml:lang="es">Intérprete musical; puede ser un grupo, por eso no se asume Persona.</rdfs:comment>
     <rdfs:label xml:lang="es">Artista</rdfs:label>
   </rdfs:Class>
   <rdfs:Class rdf:about="#Boleto">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
-    <rdfs:comment xml:lang="es">Categoría o zona de inventario, no una entrada individual.</rdfs:comment>
     <rdfs:label xml:lang="es">Boleto</rdfs:label>
   </rdfs:Class>
   <rdfs:Class rdf:about="#Cliente">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
-    <rdfs:comment xml:lang="es">Cuenta con rol operativo usuario.</rdfs:comment>
     <rdfs:label xml:lang="es">Cliente</rdfs:label>
   </rdfs:Class>
   <rdfs:Class rdf:about="#Compra">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
-    <rdfs:comment xml:lang="es">Adquisición de una cantidad de una categoría por un cliente.</rdfs:comment>
     <rdfs:label xml:lang="es">Compra</rdfs:label>
   </rdfs:Class>
   <rdfs:Class rdf:about="#Concierto">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
-    <rdfs:comment xml:lang="es">Evento musical con artista, recinto y categorías de inventario.</rdfs:comment>
     <rdfs:label xml:lang="es">Concierto</rdfs:label>
   </rdfs:Class>
   <rdfs:Class rdf:about="#ConciertoAnunciado">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
-    <rdfs:comment xml:lang="es">Concierto marcado próximamente; todavía no admite compras.</rdfs:comment>
     <rdfs:label xml:lang="es">ConciertoAnunciado</rdfs:label>
   </rdfs:Class>
   <rdfs:Class rdf:about="#Evento">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
-    <rdfs:comment xml:lang="es">Actividad programada con participantes.</rdfs:comment>
     <rdfs:label xml:lang="es">Evento</rdfs:label>
   </rdfs:Class>
   <rdfs:Class rdf:about="#Persona">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
-    <rdfs:comment xml:lang="es">Persona representada en el sistema.</rdfs:comment>
     <rdfs:label xml:lang="es">Persona</rdfs:label>
   </rdfs:Class>
   <rdfs:Class rdf:about="#Recinto">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
-    <rdfs:comment xml:lang="es">Lugar donde se realiza un concierto.</rdfs:comment>
     <rdfs:label xml:lang="es">Recinto</rdfs:label>
   </rdfs:Class>
   <rdfs:Class rdf:about="#Usuario">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
-    <rdfs:comment xml:lang="es">Cuenta privada con rol explícito para autorización.</rdfs:comment>
     <rdfs:label xml:lang="es">Usuario</rdfs:label>
   </rdfs:Class>
   <!-- 4. Jerarquías de clases -->
@@ -100,7 +89,6 @@
   <owl:ObjectProperty rdf:about="#adquiereBoleto">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Relación Compra → Boleto del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Compra" />
     <rdfs:label xml:lang="es">adquiereBoleto</rdfs:label>
     <rdfs:range rdf:resource="#Boleto" />
@@ -108,7 +96,6 @@
   <owl:ObjectProperty rdf:about="#correspondeAConcierto">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Relación Compra → Concierto del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Compra" />
     <rdfs:label xml:lang="es">correspondeAConcierto</rdfs:label>
     <rdfs:range rdf:resource="#Concierto" />
@@ -116,7 +103,6 @@
   <owl:ObjectProperty rdf:about="#esInterpretadoPor">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Relación Concierto → Artista del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Concierto" />
     <rdfs:label xml:lang="es">esInterpretadoPor</rdfs:label>
     <rdfs:range rdf:resource="#Artista" />
@@ -124,7 +110,6 @@
   </owl:ObjectProperty>
   <owl:ObjectProperty rdf:about="#participaEn">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
-    <rdfs:comment xml:lang="es">Relación Artista → Concierto del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Artista" />
     <rdfs:label xml:lang="es">participaEn</rdfs:label>
     <rdfs:range rdf:resource="#Concierto" />
@@ -132,14 +117,12 @@
   <owl:ObjectProperty rdf:about="#perteneceAConcierto">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Relación Boleto → Concierto del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Boleto" />
     <rdfs:label xml:lang="es">perteneceAConcierto</rdfs:label>
     <rdfs:range rdf:resource="#Concierto" />
   </owl:ObjectProperty>
   <owl:ObjectProperty rdf:about="#realizaCompra">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
-    <rdfs:comment xml:lang="es">Relación Usuario → Compra del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Usuario" />
     <rdfs:label xml:lang="es">realizaCompra</rdfs:label>
     <rdfs:range rdf:resource="#Compra" />
@@ -147,7 +130,6 @@
   <owl:ObjectProperty rdf:about="#realizadaPor">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Relación Compra → Usuario del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Compra" />
     <rdfs:label xml:lang="es">realizadaPor</rdfs:label>
     <rdfs:range rdf:resource="#Usuario" />
@@ -155,21 +137,18 @@
   <owl:ObjectProperty rdf:about="#seRealizaEn">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Relación Concierto → Recinto del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Concierto" />
     <rdfs:label xml:lang="es">seRealizaEn</rdfs:label>
     <rdfs:range rdf:resource="#Recinto" />
   </owl:ObjectProperty>
   <owl:ObjectProperty rdf:about="#tieneBoleto">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
-    <rdfs:comment xml:lang="es">Relación Concierto → Boleto del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Concierto" />
     <rdfs:label xml:lang="es">tieneBoleto</rdfs:label>
     <rdfs:range rdf:resource="#Boleto" />
   </owl:ObjectProperty>
   <owl:ObjectProperty rdf:about="#tieneParticipante">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
-    <rdfs:comment xml:lang="es">Relación Evento → Artista del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Evento" />
     <rdfs:label xml:lang="es">tieneParticipante</rdfs:label>
     <rdfs:range rdf:resource="#Artista" />
@@ -178,7 +157,6 @@
   <owl:DatatypeProperty rdf:about="#anioNacimiento">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor privado; nunca se exporta.</rdfs:comment>
     <rdfs:domain rdf:resource="#Usuario" />
     <rdfs:label xml:lang="es">anioNacimiento</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
@@ -186,7 +164,6 @@
   <owl:DatatypeProperty rdf:about="#apellidoMaterno">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor privado; nunca se exporta.</rdfs:comment>
     <rdfs:domain rdf:resource="#Usuario" />
     <rdfs:label xml:lang="es">apellidoMaterno</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -194,7 +171,6 @@
   <owl:DatatypeProperty rdf:about="#apellidoPaterno">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor privado; nunca se exporta.</rdfs:comment>
     <rdfs:domain rdf:resource="#Usuario" />
     <rdfs:label xml:lang="es">apellidoPaterno</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -202,7 +178,6 @@
   <owl:DatatypeProperty rdf:about="#cantidad">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Compra" />
     <rdfs:label xml:lang="es">cantidad</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
@@ -210,7 +185,6 @@
   <owl:DatatypeProperty rdf:about="#correo">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor privado; nunca se exporta.</rdfs:comment>
     <rdfs:domain rdf:resource="#Usuario" />
     <rdfs:label xml:lang="es">correo</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -218,7 +192,6 @@
   <owl:DatatypeProperty rdf:about="#correoCompra">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Compra" />
     <rdfs:label xml:lang="es">correoCompra</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -226,7 +199,6 @@
   <owl:DatatypeProperty rdf:about="#descripcion">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Concierto" />
     <rdfs:label xml:lang="es">descripcion</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -234,7 +206,6 @@
   <owl:DatatypeProperty rdf:about="#diaNacimiento">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor privado; nunca se exporta.</rdfs:comment>
     <rdfs:domain rdf:resource="#Usuario" />
     <rdfs:label xml:lang="es">diaNacimiento</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
@@ -242,7 +213,6 @@
   <owl:DatatypeProperty rdf:about="#disponibles">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Boleto" />
     <rdfs:label xml:lang="es">disponibles</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
@@ -250,7 +220,6 @@
   <owl:DatatypeProperty rdf:about="#fecha">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Concierto" />
     <rdfs:label xml:lang="es">fecha</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date" />
@@ -258,7 +227,6 @@
   <owl:DatatypeProperty rdf:about="#fechaCompra">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Compra" />
     <rdfs:label xml:lang="es">fechaCompra</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime" />
@@ -266,7 +234,6 @@
   <owl:DatatypeProperty rdf:about="#genero">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor privado; nunca se exporta.</rdfs:comment>
     <rdfs:domain rdf:resource="#Usuario" />
     <rdfs:label xml:lang="es">genero</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -274,7 +241,6 @@
   <owl:DatatypeProperty rdf:about="#hora">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Concierto" />
     <rdfs:label xml:lang="es">hora</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#time" />
@@ -282,7 +248,6 @@
   <owl:DatatypeProperty rdf:about="#id">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing" />
     <rdfs:label xml:lang="es">id</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -290,7 +255,6 @@
   <owl:DatatypeProperty rdf:about="#imagen">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Concierto" />
     <rdfs:label xml:lang="es">imagen</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -298,7 +262,6 @@
   <owl:DatatypeProperty rdf:about="#inicio">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Concierto" />
     <rdfs:label xml:lang="es">inicio</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime" />
@@ -306,7 +269,6 @@
   <owl:DatatypeProperty rdf:about="#mesNacimiento">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor privado; nunca se exporta.</rdfs:comment>
     <rdfs:domain rdf:resource="#Usuario" />
     <rdfs:label xml:lang="es">mesNacimiento</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
@@ -314,7 +276,6 @@
   <owl:DatatypeProperty rdf:about="#nombre">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing" />
     <rdfs:label xml:lang="es">nombre</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -322,7 +283,6 @@
   <owl:DatatypeProperty rdf:about="#nombreComprador">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Compra" />
     <rdfs:label xml:lang="es">nombreComprador</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -330,7 +290,6 @@
   <owl:DatatypeProperty rdf:about="#password">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor privado; nunca se exporta.</rdfs:comment>
     <rdfs:domain rdf:resource="#Usuario" />
     <rdfs:label xml:lang="es">password</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -338,7 +297,6 @@
   <owl:DatatypeProperty rdf:about="#precio">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Boleto" />
     <rdfs:label xml:lang="es">precio</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal" />
@@ -346,7 +304,6 @@
   <owl:DatatypeProperty rdf:about="#proximamente">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Concierto" />
     <rdfs:label xml:lang="es">proximamente</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean" />
@@ -354,7 +311,6 @@
   <owl:DatatypeProperty rdf:about="#rol">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor privado; nunca se exporta.</rdfs:comment>
     <rdfs:domain rdf:resource="#Usuario" />
     <rdfs:label xml:lang="es">rol</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -362,7 +318,6 @@
   <owl:DatatypeProperty rdf:about="#telefono">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor privado; nunca se exporta.</rdfs:comment>
     <rdfs:domain rdf:resource="#Usuario" />
     <rdfs:label xml:lang="es">telefono</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -370,7 +325,6 @@
   <owl:DatatypeProperty rdf:about="#telefonoCompra">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Compra" />
     <rdfs:label xml:lang="es">telefonoCompra</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -378,7 +332,6 @@
   <owl:DatatypeProperty rdf:about="#ticketDisponibles">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor XML heredado conservado como evidencia; no representa inventario adicional.</rdfs:comment>
     <rdfs:domain rdf:resource="#Concierto" />
     <rdfs:label xml:lang="es">ticketDisponibles</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
@@ -386,7 +339,6 @@
   <owl:DatatypeProperty rdf:about="#ticketPrecio">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor XML heredado conservado como evidencia; no representa inventario adicional.</rdfs:comment>
     <rdfs:domain rdf:resource="#Concierto" />
     <rdfs:label xml:lang="es">ticketPrecio</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal" />
@@ -394,7 +346,6 @@
   <owl:DatatypeProperty rdf:about="#ticketTipo">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor XML heredado conservado como evidencia; no representa inventario adicional.</rdfs:comment>
     <rdfs:domain rdf:resource="#Concierto" />
     <rdfs:label xml:lang="es">ticketTipo</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -402,7 +353,6 @@
   <owl:DatatypeProperty rdf:about="#tipo">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Boleto" />
     <rdfs:label xml:lang="es">tipo</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -410,7 +360,6 @@
   <owl:DatatypeProperty rdf:about="#username">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Valor privado; nunca se exporta.</rdfs:comment>
     <rdfs:domain rdf:resource="#Usuario" />
     <rdfs:label xml:lang="es">username</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
@@ -418,7 +367,6 @@
   <owl:DatatypeProperty rdf:about="#usuario">
     <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" />
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
-    <rdfs:comment xml:lang="es">Atributo funcional del dominio Sonora.</rdfs:comment>
     <rdfs:domain rdf:resource="#Compra" />
     <rdfs:label xml:lang="es">usuario</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
