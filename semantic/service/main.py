@@ -1,22 +1,14 @@
-import io
 import os
 import secrets
-import zipfile
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Depends
 from fastapi.responses import JSONResponse, Response
-from pydantic import BaseModel, Field
 from .graph_store import GraphStore
 from .repository import Repository, require_actor
-from .academic import Academic, question_list, execute_isolated
-from .queries import QUERY_DIR
+from .public_model import rdf_document
 from .validation import DomainError
 
-
-class ConsoleRequest(BaseModel):
-    query: str = Field(min_length=1, max_length=16000)
-    inferred: bool = True
 
 
 def create_app(provided_store=None, token=None):
@@ -27,7 +19,6 @@ def create_app(provided_store=None, token=None):
             raise RuntimeError("SEMANTIC_TOKEN debe contener al menos 24 caracteres.")
         app.state.store = provided_store or GraphStore()
         app.state.repository = Repository(app.state.store)
-        app.state.academic = Academic(app.state.store)
         try:
             yield
         finally:
@@ -136,49 +127,13 @@ def create_app(provided_store=None, token=None):
     def report(identifier: str, request: Request):
         return app.state.repository.report(identifier, actor(request))
 
-    @app.get("/academic/summary", dependencies=[Depends(internal), Depends(admin)])
-    def summary():
-        return app.state.academic.summary()
+    @app.get("/catalogo", dependencies=[Depends(internal), Depends(admin)])
+    def catalog(request: Request):
+        return app.state.repository.catalog(actor(request))
 
-    @app.get("/academic/explorer", dependencies=[Depends(internal), Depends(admin)])
-    def explorer():
-        return app.state.academic.explorer()
-
-    @app.get("/academic/questions", dependencies=[Depends(internal), Depends(admin)])
-    def questions():
-        return question_list()
-
-    @app.get("/academic/questions/{identifier}", dependencies=[Depends(internal), Depends(admin)])
-    def question(identifier: str, request: Request):
-        return app.state.academic.question(identifier, dict(request.query_params), request.query_params.get("inferred") != "false")
-
-    @app.get("/academic/demo/{identifier}", dependencies=[Depends(internal), Depends(admin)])
-    def demonstration(identifier: str):
-        return app.state.academic.demonstration(identifier)
-
-    @app.post("/academic/query", dependencies=[Depends(internal), Depends(admin)])
-    def console(payload: ConsoleRequest):
-        snap = app.state.store.snapshot
-        return execute_isolated(snap.academic_inferred if payload.inferred else snap.academic_explicit, payload.query)
-
-    @app.get("/academic/export/{kind}", dependencies=[Depends(internal), Depends(admin)])
-    def export(kind: str):
-        snap = app.state.store.snapshot
-        if kind == "queries.zip":
-            buffer = io.BytesIO()
-            with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
-                for path in sorted(QUERY_DIR.rglob("*.rq")):
-                    archive.write(path, str(path.relative_to(QUERY_DIR)))
-            return Response(buffer.getvalue(), media_type="application/zip", headers={"Content-Disposition": 'attachment; filename="consultas-sonora.zip"'})
-        choices = {"owl": (snap.academic_explicit, "xml", "application/rdf+xml", "sonora-academica.owl"),
-                   "rdfs": (app.state.store.ontology, "xml", "application/rdf+xml", "conciertos.rdf"),
-                   "public.ttl": (snap.public, "turtle", "text/turtle", "sonora-publica.ttl"),
-                   "inferred.ttl": (snap.academic_inferred, "turtle", "text/turtle", "sonora-inferida.ttl")}
-        if kind not in choices:
-            raise DomainError("Exportación desconocida.", 404)
-        g, fmt, content_type, filename = choices[kind]
-        return Response(g.serialize(format=fmt), media_type=content_type,
-                        headers={"Content-Disposition": f'attachment; filename="{filename}"'})
+    @app.get("/model/rdf", dependencies=[Depends(internal), Depends(admin)])
+    def model():
+        return Response(rdf_document(app.state.store), media_type="application/rdf+xml")
 
     return app
 

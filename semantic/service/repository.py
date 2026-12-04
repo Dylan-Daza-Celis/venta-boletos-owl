@@ -54,14 +54,17 @@ class Repository:
     def __init__(self, store):
         self.store = store
 
-    def tickets(self, g, concert, **filters):
-        return json_rows(g, "boletos", concert=concert, **filters)
+    def tickets(self, g, concert, *, inferred=False, **filters):
+        return json_rows(g, "boletos" if inferred else "boletos_explicitos", concert=concert, **filters)
 
-    def concerts(self, params=None, g=None):
+    def concerts(self, params=None, g=None, *, inferred=None):
         params = params or {}
+        inferred = g is None if inferred is None else inferred
         g = g if g is not None else self.store.snapshot.inferred
         bindings = {"now": Literal(now(), datatype=XSD.dateTime), "sort": Literal(params.get("orden", "nombre"))}
         mapping = {"id": "wantedId", "nombre": "name", "artista": "artist", "recinto": "venue", "estado": "state"}
+        if params.get("q"):
+            bindings["search"] = Literal(text(params["q"], 0, 120))
         for source, target in mapping.items():
             if params.get(source):
                 bindings[target] = Literal(str(params[source]))
@@ -77,21 +80,28 @@ class Repository:
                 bindings[target] = Literal(money(params[source]), datatype=XSD.decimal)
         if params.get("disponibilidad") in ("true", "false"):
             bindings["available"] = Literal(params["disponibilidad"] == "true")
-        result = json_rows(g, "conciertos", **bindings)
+        result = json_rows(g, "conciertos" if inferred else "conciertos_explicitos", **bindings)
         for item in result:
             item.pop("concierto", None)
-            item["boletos"] = self.tickets(g, resource("concierto", item["id"]))
+            item["boletos"] = self.tickets(g, resource("concierto", item["id"]), inferred=inferred)
             for ticket in item["boletos"]:
                 ticket.pop("boleto", None)
             for field in ("fecha", "hora", "descripcion", "imagen"):
                 item.setdefault(field, "")
         return result
 
-    def concert(self, identifier, g=None):
-        result = self.concerts({"id": identifier}, g)
+    def concert(self, identifier, g=None, *, inferred=None):
+        result = self.concerts({"id": identifier}, g, inferred=inferred)
         if not result:
             raise DomainError("Evento no encontrado.", 404)
         return result[0]
+
+    def catalog(self, actor_id):
+        snap = self.store.snapshot
+        require_actor(snap.data, actor_id, "admin")
+        return {"actuales": self.concerts({"estado": "reportables"}, snap.inferred, inferred=True),
+                "proximos": self.concerts({"estado": "anunciados"}, snap.inferred, inferred=True),
+                "compras": self.purchases(actor_id, g=snap.inferred)}
 
     def users(self, params=None, g=None):
         params = params or {}
@@ -322,7 +332,7 @@ class Repository:
     def report(self, identifier, actor_id):
         snap = self.store.snapshot
         require_actor(snap.data, actor_id, "admin")
-        concert = self.concert(identifier, snap.inferred)
+        concert = self.concert(identifier, snap.inferred, inferred=True)
         if concert["proximamente"]:
             raise DomainError("Los eventos próximos todavía no tienen reporte de ventas.")
         cnode = resource("concierto", identifier)

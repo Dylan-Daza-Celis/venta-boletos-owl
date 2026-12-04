@@ -2,7 +2,7 @@ import pytest
 from rdflib import Graph, Literal, RDF
 from semantic.service.vocabulary import S, ROOT
 from semantic.service.queries import rows, run
-from semantic.service.academic import Academic, question_list, validate_query, execute_isolated
+from semantic.evaluation.queries import Academic, question_list, validate_query, execute_isolated
 from semantic.service.validation import DomainError
 
 
@@ -37,8 +37,9 @@ def test_parameterized_search_combines_filters_and_resists_injection(repo):
 
 
 def test_console_execution_timeout_terminates_worker(store):
+    evaluation = Academic(store)
     with pytest.raises(DomainError) as error:
-        execute_isolated(store.snapshot.academic_inferred,
+        execute_isolated(evaluation.academic_inferred,
                          'SELECT * WHERE { ?a ?b ?c. ?d ?e ?f. ?g ?h ?i } ORDER BY ?a ?d ?g', timeout=.1)
     assert error.value.status == 408
 
@@ -65,7 +66,7 @@ def test_query_parser_blocks_external_access_and_updates(query):
     ('SELECT * WHERE { ?s ?p ?o }', 'SELECT'),
 ])
 def test_console_executes_read_queries_on_sanitized_graph(store, query, kind):
-    result = execute_isolated(store.snapshot.academic_inferred, query)
+    result = execute_isolated(Academic(store).academic_inferred, query)
     assert result["tipo"] == kind
     assert result["count"] >= 1
     if query == 'SELECT * WHERE { ?s ?p ?o }':
@@ -74,7 +75,8 @@ def test_console_executes_read_queries_on_sanitized_graph(store, query, kind):
 
 def test_public_projection_excludes_private_values_and_identifiers(store):
     private = store.snapshot.data
-    for projected in (store.snapshot.public, store.snapshot.academic_explicit, store.snapshot.academic_inferred):
+    evaluation = Academic(store)
+    for projected in (evaluation.public, evaluation.academic_explicit, evaluation.academic_inferred):
         assert not list(projected.triples((None, S.password, None)))
         assert not list(projected.triples((None, S.correo, None)))
         assert not list(projected.triples((None, S.username, None)))

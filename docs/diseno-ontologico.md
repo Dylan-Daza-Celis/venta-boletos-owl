@@ -127,4 +127,4 @@ Estos individuos pertenecen al seed sintético; no se insertan en la base real a
 
 ## Evaluación
 
-Las 15 preguntas y sus consultas, conceptos, propiedades, resultados esperados y resultados reales se documentan en [preguntas de competencia](preguntas-competencia.md). Se comprueba la ausencia inicial de los tipos y relaciones esperados, su aparición en el cierre real y la retirada de conclusiones al eliminar premisas. La consola compara la misma consulta en ambos grafos. Los datos privados se verifican durante la migración y las exportaciones se vuelven a parsear en las pruebas.
+Las 15 preguntas y sus consultas, conceptos, propiedades, resultados esperados y resultados reales se documentan en [preguntas de competencia](preguntas-competencia.md). Las pruebas y herramientas CLI comparan la misma consulta en ambos grafos: se comprueban la ausencia inicial de los tipos y relaciones esperados, su aparición en el cierre real y la retirada de conclusiones al eliminar premisas. Los datos privados se verifican durante la migración y el recurso RDF autorizado se vuelve a parsear en las pruebas. Ninguna herramienta académica forma parte de la interfaz operativa.

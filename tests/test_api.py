@@ -8,7 +8,9 @@ from pathlib import Path
 
 import httpx
 import pytest
-from rdflib import Graph
+from rdflib import Graph, Literal, XSD
+from rdflib.compare import isomorphic
+from semantic.service.public_model import public_data
 from semantic.service.vocabulary import ROOT, S
 from .conftest import fixture_graph, TEST_PASSWORD, user_data
 
@@ -64,11 +66,13 @@ def running_app(tmp_path):
 
 
 @pytest.mark.integration
-def test_full_rest_auth_crud_inventory_exports_and_console(running_app):
+def test_full_original_rest_auth_crud_inventory_catalog_and_rdf(running_app):
     client, semantic_port, token, private_file = running_app
     assert client.get("/api/auth/me").json() is None
     assert client.get("/api/admin/usuarios").status_code == 401
-    assert client.get("/api/semantica/summary").status_code == 401
+    assert client.get("/api/semantica/summary").status_code == 404
+    assert client.get("/catalogo").status_code == 302
+    assert client.get("/semantic/conciertos.rdf").status_code == 401
     assert client.get("/data/knowledge.ttl").status_code == 404
     assert client.get("/data/database.xml").status_code == 404
     assert httpx.get(f"http://127.0.0.1:{semantic_port}/health", trust_env=False).status_code == 401
@@ -78,25 +82,33 @@ def test_full_rest_auth_crud_inventory_exports_and_console(running_app):
     assert "HttpOnly" in login.headers["set-cookie"]
     assert client.get("/api/auth/me").json()["perfilCompleto"] is True
     assert "password" not in client.get("/api/auth/me").json()
-    assert client.get("/semantica.html").status_code == 200
-    assert client.get("/api/semantica/summary").json()["clases"] == 11
-    assert client.get("/api/semantica/export/%2e%2e/%2e%2e/credentials", params={"username": "admin"}).status_code == 404
-    assert len(client.get("/api/semantica/questions").json()) == 15
-    assert client.get("/api/semantica/demo/pc13").json()["sinRazonamiento"]["count"] == 0
-    assert client.get("/api/semantica/demo/pc13").json()["conRazonamiento"]["count"] == 2
+    for removed in ("/semantica.html", "/semantica.js", "/semantica.css", "/api/semantica/summary",
+                    "/api/semantica/explorer", "/api/semantica/questions", "/api/semantica/demo/pc13",
+                    "/api/semantica/export/owl"):
+        assert client.get(removed).status_code == 404
+    assert client.post("/api/semantica/query", json={"query": "ASK {}"}).status_code == 404
+    headers = {"X-Sonora-Token": token, "X-Sonora-Actor": "admin"}
+    assert httpx.get(f"http://127.0.0.1:{semantic_port}/academic/summary", headers=headers, trust_env=False).status_code == 404
+    catalog = client.get("/catalogo")
+    assert catalog.status_code == 200
+    assert catalog.headers["content-type"].startswith("text/html")
+    assert "Noches de Aurora" in catalog.text and "Próxima temporada" in catalog.text
+    assert "xml-stylesheet" not in catalog.text and "SPARQL" not in catalog.text
+    rdf = client.get("/semantic/conciertos.rdf")
+    assert rdf.status_code == 200
+    graph = Graph().parse(data=rdf.text, format="xml")
+    expected = Graph().parse(ROOT / "semantic/sonora.owl", format="xml")
+    expected += public_data(Graph().parse(private_file, format="turtle"))
+    assert isomorphic(expected, graph)
+    assert '<!-- 8. Instancias agrupadas por clase -->' in rdf.text
+    assert (S.concierto_demo, None, None) in graph
+    assert not list(graph.triples((None, S.password, None)))
+    assert "@example.invalid" not in rdf.text and "usuario_cliente" not in rdf.text
     assert client.post("/api/compras", json={"conciertoId": "demo", "tipoBoleto": "General", "cantidad": 1}).status_code == 403
     assert len(client.get("/api/admin/usuarios", params={"q": "cliente"}).json()) == 1
-    for kind, fmt in (("owl", "xml"), ("rdfs", "xml"), ("public.ttl", "turtle"), ("inferred.ttl", "turtle")):
-        response = client.get("/api/semantica/export/" + kind)
-        assert response.status_code == 200
-        graph = Graph().parse(data=response.text, format=fmt)
-        assert not list(graph.triples((None, S.password, None)))
-        assert "@example.invalid" not in response.text
-        assert "usuario_cliente" not in response.text
-    assert client.get("/api/semantica/export/queries.zip").content.startswith(b"PK")
-    result = client.post("/api/semantica/query", json={"query": "ASK { ?s ?p ?o }"})
-    assert result.status_code == 200 and result.json()["boolean"]
-    assert client.post("/api/semantica/query", json={"query": "SELECT * WHERE { SERVICE <https://example.org/> { ?s ?p ?o } }"}).status_code == 400
+    assert len(client.get("/api/conciertos", params={"q": "Noches"}).json()) == 1
+    assert len(client.get("/api/conciertos", params={"q": "Ensamble"}).json()) == 2
+    assert client.get("/api/conciertos", params={"q": '" } UNION { ?s ?p ?o } #'}).json() == []
     new_concert = {"nombre": "Nuevo concierto", "artista": "Grupo nuevo", "lugar": "Foro nuevo", "fecha": "2099-10-20",
                    "hora": "20:00", "proximamente": False, "boletos": [{"tipo": "General", "precio": "120.50", "disponibles": 10}]}
     response = client.post("/api/conciertos", json=new_concert)
@@ -105,6 +117,8 @@ def test_full_rest_auth_crud_inventory_exports_and_console(running_app):
     cid = concert["id"]
     concert["nombre"] = "Concierto editado"
     assert client.put("/api/conciertos/" + cid, json=concert).status_code == 200
+    updated_rdf = Graph().parse(data=client.get("/semantic/conciertos.rdf").text, format="xml")
+    assert (S["concierto_" + cid], S.nombre, Literal("Concierto editado", datatype=XSD.string)) in updated_rdf
     profile = user_data("registrado")
     profile.update(password=TEST_PASSWORD, confirmPassword=TEST_PASSWORD, rol="admin")
     assert client.post("/api/auth/register", json=profile).status_code == 201
@@ -117,8 +131,10 @@ def test_full_rest_auth_crud_inventory_exports_and_console(running_app):
     assert client.post("/api/auth/logout").status_code == 204
     assert client.post("/api/auth/login", json={"username": "registrado", "password": TEST_PASSWORD}).status_code == 200
     assert client.get("/api/admin/usuarios").status_code == 403
-    assert client.get("/api/semantica/summary").status_code == 403
-    assert client.post("/api/semantica/query", json={"query": "ASK {}"}).status_code == 403
+    assert client.get("/api/semantica/summary").status_code == 404
+    assert client.get("/catalogo").status_code == 403
+    assert client.get("/semantic/conciertos.rdf").status_code == 403
+    assert client.post("/api/semantica/query", json={"query": "ASK {}"}).status_code == 404
     assert client.post("/api/conciertos", json=new_concert).status_code == 403
     current = client.get("/api/auth/me").json()
     current.update(rol="admin", nombre="Perfil")

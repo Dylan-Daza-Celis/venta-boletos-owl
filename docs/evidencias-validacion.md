@@ -1,5 +1,7 @@
 # Evidencias de validación
 
+> Evidencias históricas de la implementación 02. Para la integración nativa vigente y sus pruebas consulta [Implementación 03](implementacion-03.md). El módulo académico mostrado en esta ejecución histórica ya no forma parte de la aplicación.
+
 Ejecución realizada el **3 de diciembre de 2026**, en Windows, con Node.js 18.20.8 y Python 3.11.15. Las pruebas de mutación utilizaron bases sintéticas temporales; la base del usuario solo se leyó para verificar la migración.
 
 ## Resultado de pruebas

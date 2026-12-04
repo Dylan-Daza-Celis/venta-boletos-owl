@@ -3,6 +3,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 const { semantic } = require('./semantic-client');
+const { renderCatalog } = require('../views/catalogo');
 const { hashPassword, passwordMatches, validateUserDetails, validateUsername,
   validatePasswordConfirmation } = require('./auth-validation');
 
@@ -46,19 +47,17 @@ function requireRole(req, role) {
   return user;
 }
 
-app.get('/semantica.html', route(async (req, res) => {
-  if (!req.user) return res.redirect('/login.html?returnTo=%2Fsemantica.html');
-  requireRole(req, 'admin');
-  res.sendFile(path.join(root, 'public', 'semantica.html'));
-}));
 app.use(express.static(path.join(root, 'public')));
 app.get('/catalogo', route(async (req, res) => {
-  requireRole(req, 'admin');
-  res.redirect('/semantica.html#consultas');
+  if (!req.user) return res.redirect('/login.html?returnTo=%2Fcatalogo');
+  const user = requireRole(req, 'admin');
+  const catalog = await semantic('/catalogo', { actor: user.id });
+  res.type('html').send(renderCatalog(catalog));
 }));
 app.get('/semantic/conciertos.rdf', route(async (req, res) => {
-  requireRole(req, 'admin');
-  res.redirect('/api/semantica/export/rdfs');
+  const user = requireRole(req, 'admin');
+  const response = await semantic('/model/rdf', { actor: user.id, raw: true });
+  res.type('application/rdf+xml').send(Buffer.from(await response.arrayBuffer()));
 }));
 
 app.get('/api/auth/me', route(async (req, res) => {
@@ -196,22 +195,6 @@ for (const resource of ['conciertos', 'compras']) {
     res.status(204).end();
   }));
 }
-app.use('/api/semantica', route(async (req, res) => {
-  const user = requireRole(req, 'admin');
-  const readPath = /^\/(?:summary|explorer|questions(?:\/pc(?:0[1-9]|1[0-5]))?|demo\/pc(?:02|07|10|11|12|13)|export\/(?:owl|rdfs|public\.ttl|inferred\.ttl|queries\.zip))$/;
-  if (!(req.method === 'GET' && readPath.test(req.path)) && !(req.method === 'POST' && req.path === '/query')) {
-    fail('Recurso semántico no encontrado.', 404);
-  }
-  const target = '/academic' + req.path + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '');
-  if (req.path.startsWith('/export/')) {
-    const response = await semantic(target, { actor: user.id, raw: true });
-    res.setHeader('Content-Type', response.headers.get('content-type'));
-    res.setHeader('Content-Disposition', response.headers.get('content-disposition'));
-    res.send(Buffer.from(await response.arrayBuffer()));
-  } else {
-    res.json(await semantic(target, { method: req.method, body: req.method === 'POST' ? req.body : undefined, actor: user.id }));
-  }
-}));
 app.use('/api', (req, res) => res.status(404).json({ error: 'Recurso no encontrado.' }));
 app.use((error, req, res, next) => {
   const status = error.status || (error.type === 'entity.parse.failed' ? 400 : 500);
